@@ -1,0 +1,20 @@
+# The public repository contains the static site, its test and the Pages workflow.
+/*
+.*
+!/.gitignore
+!/.github/
+!/.gitattributes
+!/check.cjs
+!/dist/
+
+# Keep development notes, coursework and private files out of published assets.
+*.doc
+*.docx
+*.zip
+*.log
+*.bak
+*.pem
+*.key
+Thumbs.db
+desktop.ini
+node_modules/
