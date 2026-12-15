@@ -1,48 +1,248 @@
 post.stories['01'] = {
   "section": "my",
-  "title": "How Malaysia’s school chatbot gets pupils to think",
-  "summary": "A project log lets teachers review the questions pupils ask AI and the reasoning behind their answers.",
-  "date": "15 Dec 2026",
-  "curated": true,
-  "source": "Bernama",
-  "url": "https://www.bernama.com/en/general/news.php?id=2648317",
-  "cover": "images/news-01.svg",
-  "alt": "A laptop shows chat bubbles and a question mark beside books and a pencil.",
-  "caption": "Chatbot DETa uses follow-up questions to help pupils examine their reasoning.",
-  "credit": "Illustration by Meridian Post",
+  "title": "Malaysia touts palm oil-derived coolant that could help data centers cut water use",
+  "author": "Luqman Hakim",
+  "date": "10 Dec 2026",
+  "source": "Mongabay",
+  "url": "https://news.mongabay.com/2026/12/malaysia-touts-palm-oil-derived-coolant-that-could-help-data-centers-cut-water-use/",
+  "license": {
+    "name": "CC BY-ND 4.0",
+    "url": "https://creativecommons.org/licenses/by-nd/4.0/"
+  },
+  "cover": "images/wire-01.jpg",
+  "alt": "Noor Khairin Mohd, Senior Research Officer, Process Engineering & Design Unit, Advanced Oleochemical Technology Division (AOTD), Malaysian Palm Oil Board (MPOB).",
+  "credit": "Noor Khairin Mohd, a senior research officer in the Advanced Oleochemical Technology Division of the Malaysian Palm Oil Board, speaks to Mongabay during a recent interview. Image by Luqman Hakim for Mongabay.",
+  "photoSource": "https://imgs.mongabay.com/wp-content/uploads/sites/20/2026/12/10092007/Noor_3Khairin_Mohd.jpeg",
+  "photoRights": {
+    "name": "Photo permissions",
+    "url": "https://news.mongabay.com/copyright/creative-commons/"
+  },
   "blocks": [
     {
-      "type": "p",
-      "text": "A pupil who asks Malaysia’s school chatbot for help with an assignment can expect a question in return. The Education Ministry says it designed the exchange to help pupils test their own reasoning."
-    },
-    {
-      "type": "p",
-      "text": "Deputy Education Minister Wong Kah Woh described the approach in the Dewan Negara on 15 December. Senator Larry Asap had asked whether using AI could weaken pupils’ ability to judge their own learning, Bernama reported."
-    },
-    {
-      "type": "heading",
-      "text": "What teachers can see"
-    },
-    {
-      "type": "p",
-      "text": "On the ministry’s DELIMa 3.0 platform, a tool called Chatbot DETa asks a sequence of questions. Wong said the aim is to get pupils to weigh the information in front of them and reach a conclusion themselves."
-    },
-    {
-      "type": "facts",
+      "type": "list",
       "items": [
-        {
-          "term": "In the chat",
-          "detail": "Pupils respond to follow-up questions and check information."
-        },
-        {
-          "term": "In the project log",
-          "detail": "Teachers review the prompts, reasoning and reflections."
-        }
+        "Malaysia’s palm oil board is developing a palm-derived cooling fluid for data centers that it says could reduce reliance on water-intensive cooling systems.",
+        "The technology, called Sawit EcoTherm, uses immersion cooling to absorb heat from servers and could remain in use for five to 10 years or longer.",
+        "Researchers say spent coolant could potentially be converted into sustainable aviation fuel, although the process and its commercial feasibility have yet to be demonstrated.",
+        "The technology remains at the pre-commercial stage, with experts calling for a life-cycle assessment to ensure any water savings aren’t offset by environmental impacts from palm oil production."
       ]
     },
     {
       "type": "p",
-      "text": "The AI Process Log gives teachers a record to consult when assessing a project. Wong said pupils remain responsible for the judgements they make with the tool."
+      "text": "KUALA LUMPUR — As concerns grow over the vast amounts of water consumed by Malaysia’s expanding data center industry, an unlikely solution could emerge from one of the country’s most important agricultural commodities: palm oil."
+    },
+    {
+      "type": "p",
+      "text": "Researchers at the Malaysian Palm Oil Board (MPOB), a government agency that promotes and develops the nation’s palm oil industry, are developing a palm-derived cooling fluid that, they say, could significantly reduce reliance on water-intensive cooling systems while improving heat management in data centers."
+    },
+    {
+      "type": "p",
+      "text": "Although not yet deployed in an operational data center, the technology could eventually offer another benefit: converting spent coolant into sustainable aviation fuel (SAF) instead of discarding it as waste, researchers say."
+    },
+    {
+      "type": "p",
+      "text": "Developed by MPOB’s Advanced Oleochemical Technology Division, Sawit EcoTherm is a nonconductive cooling fluid made from palm-derived oleochemicals and designed for immersion cooling."
+    },
+    {
+      "type": "p",
+      "text": "Unlike conventional cooling systems that circulate water through pipes and cold plates attached to heat-generating components, immersion cooling involves submerging servers directly in a nonconductive fluid. The fluid absorbs heat generated by processors and other components without risking electrical short circuits and transfers it to a separate system for removal."
+    },
+    {
+      "type": "p",
+      "text": [
+        "The innovation comes as Malaysia experiences a ",
+        {
+          "text": "surge in data center investments",
+          "url": "https://www.nytimes.com/2026/10/30/business/malaysia-data-center-china.html?eafs_enabled=false"
+        },
+        ", driven by growing demand for artificial intelligence, cloud computing, and digital infrastructure. According to the Malaysian Investment Development Authority (MIDA), a government agency, data center and cloud computing projects accounted for ",
+        {
+          "text": "95.8 billion ringgit ($23 billion)",
+          "url": "https://www.mida.gov.my/media-release/malaysia-secures-rm218-5-billion-in-approved-investments-in-1h-2026-with-domestic-investment-in-manufacturing-up-23/"
+        },
+        ", or nearly 44%, of the country’s approved investments in the first half of 2026."
+      ]
+    },
+    {
+      "type": "p",
+      "text": "Major technology companies and data center operators have established or expanded their presence in Malaysia, particularly in Johor state and in the Klang Valley region surrounding Kuala Lumpur."
+    },
+    {
+      "type": "p",
+      "text": [
+        "As in other countries, however, the rapid expansion has raised concerns about the industry’s demand for electricity and treated water. In October, data center projects in the states of Johor, Selangor, and Negeri Sembilan had been approved to use a combined ",
+        {
+          "text": "445.04 million liters (117.6 million gallons)",
+          "url": "https://www.thestar.com.my/news/nation/2026/10/20/123gw-energy-capacity-approved-for-data-centres-as-of-august-parliament-told"
+        },
+        " of water daily between 2025 and 2030, highlighting potential pressure on water infrastructure as more facilities become operational."
+      ]
+    },
+    {
+      "type": "p",
+      "text": [
+        "The National Water Services Commission (SPAN) recorded that as of January this year, operational data centers in Malaysia consumed approximately ",
+        {
+          "text": "28.68 million l (7.58 million gal)",
+          "url": "https://www.businesstoday.com.my/2026/07/07/petra-data-centres-consumed-28-68-million-litres-of-water-per-day-by-january/"
+        },
+        " of water daily."
+      ]
+    },
+    {
+      "type": "p",
+      "text": "MPOB Advanced Oleochemical Technology Division director Zafarizal Aldrin Azizul Hasan said Sawit EcoTherm was developed partly to address growing pressure on treated water supplies."
+    },
+    {
+      "type": "p",
+      "text": "“If data centers continue relying on water, the problem will persist and could eventually affect domestic consumers,” he told Mongabay in an interview."
+    },
+    {
+      "type": "p",
+      "text": "“With Sawit EcoTherm, we have a potential solution to eliminate the need for water in the immersion-cooling process while also reducing the energy required for cooling.”"
+    },
+    {
+      "type": "p",
+      "text": "The technology could also reduce reliance on air-conditioning equipment and other energy-intensive cooling infrastructure, he said."
+    },
+    {
+      "type": "p",
+      "text": "However, immersion cooling does not eliminate the heat generated by servers, which must still be transferred and released or recovered elsewhere. Its wider environmental benefits would depend on the overall cooling infrastructure, including whether water is still needed to dissipate heat."
+    },
+    {
+      "type": "p",
+      "text": "MPOB Advanced Oleochemical Technology Division senior research officer Noor Khairin Mohd said one batch of Sawit EcoTherm could remain in use for at least five years, and potentially more than a decade."
+    },
+    {
+      "type": "p",
+      "text": "She said its lifespan would depend on operating conditions, maintenance, and the cooling infrastructure used by individual data centers."
+    },
+    {
+      "type": "p",
+      "text": "“Generally, data centers undergo major upgrades about every five years as new technologies emerge,” she said. “The coolant can last throughout that period, but palm-based dielectric fluids can potentially be designed to last more than 10 years. However, this will ultimately depend on actual operating data from data centers.”"
+    },
+    {
+      "type": "p",
+      "text": "Noor Khairin said the palm-derived fluid could offer advantages over petroleum-based alternatives because it was designed to be biodegradable. More importantly, its usefulness might not end when it is removed from a data center."
+    },
+    {
+      "type": "p",
+      "text": "“Because Sawit EcoTherm is bio-based, the used fluid can potentially be channeled towards sustainable aviation fuel production,” she said. “For example, if a cooling tank contains 1,000 liters of fluid, that volume could be supplied for SAF production when it is no longer needed. This means data-center operators could potentially generate income from the used coolant instead of simply disposing of it.”"
+    },
+    {
+      "type": "p",
+      "text": "However, the commercial feasibility of converting spent Sawit EcoTherm into aviation fuel, including processing requirements and contamination risks, has yet to be demonstrated."
+    },
+    {
+      "type": "p",
+      "text": "For now, Sawit EcoTherm remains at the pre-commercial deployment stage. Zafarizal said MPOB is finalizing discussions with a potential local manufacturer to license the technology and produce sufficient quantities for testing at operational data centers. Since introducing the technology in June, the board has received interest from multinational data center operators, including those with facilities in Johor, he said."
+    },
+    {
+      "type": "p",
+      "text": "“We have developed the technology at laboratory scale, but data centers require much larger volumes, potentially millions of liters,” he said. “We need an industry partner capable of producing those quantities before we can proceed with validation at actual data centers.”"
+    },
+    {
+      "type": "p",
+      "text": "Existing operators could introduce the technology during infrastructure upgrades, while new data centers might consider immersion cooling from the outset, according to Zafarizal."
+    },
+    {
+      "type": "p",
+      "text": "However, an environmental expert cautioned that replacing water with palm-derived coolant could shift the environmental burden from data centers to the palm oil supply chain."
+    },
+    {
+      "type": "heading",
+      "text": "Saving water, shifting the environmental burden?"
+    },
+    {
+      "type": "p",
+      "text": "Even if the technology does reduce reliance on freshwater resources, its sustainability would depend on how the palm oil was produced and whether demand for it fueled the expansion of plantations, according to Zainura Zainon Noor, director of the Centre for Environmental Sustainability and Water Security (IPASA) at University of Technology Malaysia (UTM)."
+    },
+    {
+      "type": "p",
+      "text": "Although most Malaysian oil palm plantations, she said, rely primarily on rainfall rather than treated water, palm oil production still carries environmental implications, including wastewater generation, fertilizer runoff, greenhouse gas emissions, and biodiversity loss associated with land-use changes."
+    },
+    {
+      "type": "p",
+      "text": "“We need sufficient evidence to ensure that the environmental benefits achieved at the data center are not offset by greater impacts elsewhere in the supply chain,” she said in an interview."
+    },
+    {
+      "type": "p",
+      "text": "Zainura called for a comprehensive life-cycle assessment covering palm cultivation, processing, coolant production, energy consumption, and eventual disposal."
+    },
+    {
+      "type": "p",
+      "text": "“Reducing water consumption at the data center is a good starting point, but genuine sustainability means reducing environmental impacts across the entire life cycle, rather than simply shifting them from one sector to another,” she told Mongabay."
+    },
+    {
+      "type": "heading",
+      "text": "Can Malaysia’s palm oil supply meet data center demand?"
+    },
+    {
+      "type": "p",
+      "text": "Nevertheless, Zafarizal maintained that Malaysia’s existing palm oil production was sufficient to support widespread adoption without requiring additional plantations."
+    },
+    {
+      "type": "p",
+      "text": "He said preliminary calculations showed that supplying Sawit EcoTherm to data centers nationwide would require only a fraction of the country’s annual crude palm oil (CPO) production."
+    },
+    {
+      "type": "p",
+      "text": "Under a scenario involving 125 data centers, MPOB estimates that approximately 69,000 metric tons of Sawit EcoTherm cooling fluid would be required, equivalent by weight to about 0.35% of Malaysia’s annual CPO output of around 20 million metric tons."
+    },
+    {
+      "type": "p",
+      "text": "The estimate assumes an average data center capacity of 30 megawatts to 40 megawatts, although actual requirements would depend on individual facilities."
+    },
+    {
+      "type": "p",
+      "text": "“The amount of palm oil required is very minimal, only about 0.35% of one year’s CPO production,” Zafarizal said."
+    },
+    {
+      "type": "p",
+      "text": "“Even if the number of data centers were to double from 125 to 250, the requirement would only increase to around 0.6 to 0.7%, which is still less than 1%. So, it will not put too much pressure on our oil palm industry.”"
+    },
+    {
+      "type": "p",
+      "text": "Zafarizal estimated that a single 100-MW data center could require approximately 1.5 million l (about 400,000 gal) of coolant, depending on its infrastructure."
+    },
+    {
+      "type": "image",
+      "src": "images/wire-01b.jpg",
+      "alt": "Zafarizal Aldrin Azizul Hasan, Director, Advanced Oleochemical Technology Division (AOTD), Malaysian Palm Oil Board (MPOB).",
+      "credit": "Zafarizal Aldrin Azizul Hasan, director of the MPOB’s Advanced Oleochemical Technology Division, speaks to Mongabay during a recent interview. Image by Luqman Hakim for Mongabay.",
+      "photoSource": "https://imgs.mongabay.com/wp-content/uploads/sites/20/2026/12/10094741/Zafarizal_1Aldrin_Azizul_Hasan-2.jpeg",
+      "photoRights": {
+        "name": "Photo permissions",
+        "url": "https://news.mongabay.com/copyright/creative-commons/"
+      }
+    },
+    {
+      "type": "p",
+      "text": "He added that Sawit EcoTherm was developed using specially formulated esters derived from palm-based oleochemicals, rather than conventional crude palm oil. Malaysia’s downstream oleochemical industry produces around 2.6 million metric tons annually, providing an established manufacturing base that could support commercialization."
+    },
+    {
+      "type": "p",
+      "text": "“Our downstream oleochemical industry is very efficient and capable of processing and refining the materials required for Sawit EcoTherm,” Zafarizal said. “We are only using a fraction of the oleochemicals produced annually.”"
+    },
+    {
+      "type": "p",
+      "text": "Unlike water lost through evaporation in certain conventional cooling systems, Sawit EcoTherm is designed to circulate within a closed-loop system over several years, requiring only periodic replenishment or replacement."
+    },
+    {
+      "type": "p",
+      "text": "Zafarizal said the technology could also create economic opportunities throughout the palm oil supply chain, from plantation companies and mills to smallholder farmers."
+    },
+    {
+      "type": "p",
+      "text": "Greater demand for downstream palm-derived products would indirectly support producers of palm fruit, which is processed into crude palm oil before entering the oleochemical industry."
+    },
+    {
+      "type": "p",
+      "text": "“When we create more applications for oleochemical esters, we increase demand for palm oil,” Zafarizal said. “This will also benefit smallholders because the fresh fruit bunches they produce will be processed to meet that demand. From the upstream and midstream sectors to downstream processing, the entire supply chain is interconnected.”"
+    },
+    {
+      "type": "p",
+      "text": "The technology, he added, forms part of MPOB’s efforts to diversify palm oil applications into higher-value industrial products as Malaysia’s data center industry expands."
     }
   ]
 };

@@ -61,12 +61,13 @@ function card(id,index) {
   const heading=section?'h2':'h3';
   const draft=draftLabel(id);
   const description=draft?' aria-label="'+esc(label(st)+' · '+draft)+'"':'';
-  const date=st.curated ? '<span class="story-number">'+esc(st.date)+'</span>' : storyNumber(id);
+  const date=draft ? storyNumber(id) : '<span class="story-number">'+esc(st.date)+'</span>';
   return `<article class="card${draft?' draft':''}"><a href="${urlFor(id)}"${description}>
-    <div class="picture">${photo(st.cover,'',index>=4)}</div>
+    <div class="picture" title="${esc(st.credit)}">${photo(st.cover,'',index>=4)}</div>
     <div class="card-copy"><div class="card-meta"><span class="kicker">${esc(label(st))}</span>${date}</div>
-      <${heading}>${esc(st.title)}</${heading}></div></a>
-    <p>${esc(st.summary)}</p></article>`;
+      <${heading}>${esc(st.title)}</${heading}>
+      ${st.license?'<div class="publisher">'+esc(st.source)+'</div>':'<p>'+esc(st.summary)+'</p>'}
+    </div></a></article>`;
 }
 const approvedEmbed = /^https:\/\/(www\.youtube-nocookie\.com\/embed\/[a-zA-Z0-9_-]+|player\.vimeo\.com\/video\/\d+)$/;
 function isVideo(item) {
@@ -170,7 +171,18 @@ function frontPage() {
     (section?'':formBox('Reader poll','poll'));
   if(!section)renderPoll();
 }
-function caption(item) {return [item.caption,item.credit].filter(Boolean).map(esc).join(' · ');}
+function caption(item) {
+  const rights=item.photoRights;
+  const link=rights?citation(rights.name,rights.url):'';
+  const credit=esc(item.credit);
+  const inCredit=rights && credit.includes(esc(rights.name));
+  return [
+    esc(item.caption),
+    inCredit ? credit.replace(esc(rights.name),()=>link) : credit,
+    item.photoSource && citation('Original photo',item.photoSource),
+    !inCredit && link
+  ].filter(Boolean).join(' · ');
+}
 function media(item) {
   if(!item.src)return '';
   let embed='';
@@ -183,13 +195,20 @@ function media(item) {
   } else if(item.type==='embed' && approvedEmbed.test(item.src)){
     embed=`<iframe title="${esc(item.caption||'Video')}" src="${esc(item.src)}" loading="lazy" allowfullscreen></iframe>`;
   } else return '';
-  return `<figure>${embed}${caption(item)?'<figcaption>'+caption(item)+'</figcaption>':''}</figure>`;
+  const note=caption(item);
+  return `<figure>${embed}${note?'<figcaption>'+note+'</figcaption>':''}</figure>`;
+}
+// Imported text consists of plain strings and the publisher's original inline links.
+function inline(text) {
+  if(!Array.isArray(text))return esc(text);
+  return text.map(x=>typeof x==='string'?esc(x):citation(x.text,x.url)).join('');
 }
 function block(b) {
-  if(b.type==='heading')return '<h2>'+esc(b.text)+'</h2>';
-  if(b.type==='p')return '<p>'+esc(b.text)+'</p>';
-  if(b.type==='facts')return '<dl class="facts">'+b.items.map(({term,detail})=>
-    '<div><dt>'+esc(term)+'</dt><dd>'+esc(detail)+'</dd></div>').join('')+'</dl>';
+  if(b.type==='heading')return '<h2>'+inline(b.text)+'</h2>';
+  if(b.type==='p')return '<p>'+inline(b.text)+'</p>';
+  if(b.type==='related')return '<p class="related">'+inline(b.text)+'</p>';
+  if(b.type==='quote')return '<blockquote>'+inline(b.text)+'</blockquote>';
+  if(b.type==='list')return '<ul>'+b.items.map(it=>'<li>'+inline(it)+'</li>').join('')+'</ul>';
   return media(b);
 }
 function citation(name,url) {
@@ -206,21 +225,24 @@ function detail() {
   const firstImage=top && videoIndex!==-1 ? '':media({...st,type:'image',src:st.cover});
   const body=st.blocks.map((item,index)=>index===videoIndex?
     '<div id="video" tabindex="-1">'+media(item)+'</div>':block(item)).join('');
-  const extra=st.additionalSource;
-  const sourceLink=citation(st.source,st.url)+(extra?' · '+citation(extra.name,extra.url):'');
-  const byline=st.curated
-    ? '<b>News brief</b><span>Source dated '+esc(st.date)+'</span><a class="read" href="#sources">View source'+(extra?'s':'')+'</a>'
-    : (st.author?'<b>By '+esc(st.author)+'</b> ':'')+(st.date?'<span>'+esc(st.date)+'</span>':'');
+  const sourceLink=citation(st.source,st.url);
+  const byline=(st.author?'<b>By '+esc(st.author)+'</b> ':'')+(st.date?'<span>'+esc(st.date)+'</span>':'');
+  const deck=st.subtitle||st.summary;
+  const attribution=st.license
+    ? 'Originally published by '+sourceLink+' · '+citation(st.license.name,st.license.url)
+      +(st.credits?'<small>'+esc(st.credits)+'</small>':'')
+    : 'Source · '+sourceLink;
   const draft=draftLabel(articleId);
   document.title=(draft?draft+' · ':'')+st.title+' | '+siteName;
   main.innerHTML=`<article class="story${draft?' draft':''}">
     <div class="breadcrumb"><a href="./index.html">Home</a><span>/</span><a href="${home(top?'':st.section)}">${esc(label(st))}</a>${storyNumber(articleId)}</div>
-    <h1${draft?' aria-label="'+esc(top?draft:label(st)+' · '+draft)+'"':''}>${esc(st.title)}</h1><p class="deck">${esc(st.summary)}</p>
+    <h1${draft?' aria-label="'+esc(top?draft:label(st)+' · '+draft)+'"':''}>${esc(st.title)}</h1>
+    ${deck?'<p class="deck">'+esc(deck)+'</p>':''}
     <div class="byline">${byline}
+      ${st.license?'<span>'+esc(st.format||st.source)+'</span><a class="read" href="#sources">Source &amp; licence</a>':''}
       ${top?'<a class="read" href="#quiz">Take the quiz</a>':''}</div>
     <div class="prose">${firstImage}${body}</div>
-    ${sourceLink?'<div class="source"><span id="sources">'+(extra?'Sources':'Source')+'</span> · '+sourceLink+
-      (st.curated?'<small>Meridian Post used AI to summarise the linked reporting and create the illustration.</small>':'')+'</div>':''}
+    ${sourceLink?'<div class="source"><span id="sources">'+attribution+'</span></div>':''}
     ${top?formBox('News quiz','quiz'):''}
     <div class="return"><a class="read" href="./index.html">Back to home</a>
       ${top?'':'<a class="read" href="'+home(st.section)+'">More in '+esc(label(st))+'</a>'}</div>

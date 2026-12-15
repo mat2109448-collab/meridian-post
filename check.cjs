@@ -72,7 +72,7 @@ function checkListing(html, ids) {
     const card = cards[index];
     checkLink(card, esc(story.title), 'article.html?id=' + id);
     assert(card.includes('src="' + esc(story.cover) + '"'), 'Cover for ' + id);
-    assert(card.includes(esc(story.summary)), 'Summary for ' + id);
+    assert(card.includes(esc(story.license ? story.source : story.summary)), 'Story information for ' + id);
     if (id !== '00' && story.title === data.placeholder.title) {
       checkLink(card, 'Story ' + id, 'article.html?id=' + id);
       assert(card.includes(esc(data.sections[story.section])), 'Section for ' + id);
@@ -128,21 +128,28 @@ for (const [id, story] of Object.entries(data.stories)) {
   else assert(!links(html).some(a => a.text === esc(story.source)), 'Unlinked placeholder source for ' + id);
   const images = story.blocks.filter(block => block.type === 'image');
   assert(story.cover && story.alt.trim(), 'Cover configuration for ' + id);
-  if (story.curated) {
+  if (!top && story.title!==data.placeholder.title) {
     assert.match(story.url, /^https:\/\//);
     assert.doesNotMatch(html, /Xxxxx|XX Xxx XXXX|All stories and media are placeholders/);
+    assert(story.author.trim() && html.includes(esc(story.author)), 'Byline for '+id);
     assert(html.includes(esc(story.date)) && html.includes('id="sources"'));
-    checkLink(html, 'View source', '#sources');
-    if (story.additionalSource) {
-      const {name, url} = story.additionalSource;
-      assert.match(url, /^https:\/\//);
-      checkLink(html, esc(name), esc(url));
-    }
-    const facts=story.blocks.find(b=>b.type==='facts');
-    assert(facts && facts.items.length>=2, 'Missing story facts for '+id);
-    for (const {term,detail} of facts.items) {
-      assert(term.trim() && detail.trim());
-      assert(html.includes('<dt>'+esc(term)+'</dt><dd>'+esc(detail)+'</dd>'));
+    if (story.license) {
+      checkLink(html, 'Source &amp; licence', '#sources');
+      assert.match(story.license.url, /^https:\/\//);
+      checkLink(sourceArea, esc(story.license.name), esc(story.license.url));
+      assert(!story.summary && story.blocks.some(b => b.type==='p'));
+      if (story.subtitle) assert(html.includes(esc(story.subtitle)));
+      if (story.credits) assert(sourceArea.includes(esc(story.credits)));
+      for (const block of story.blocks) {
+        if (block.type==='image') continue;
+        assert(['p','quote','heading','related','list'].includes(block.type));
+        for (const line of block.items || [block.text]) {
+          for (const part of Array.isArray(line)?line:[line]) {
+            if (typeof part==='string') assert(part && html.includes(esc(part)));
+            else checkLink(html, esc(part.text), esc(part.url));
+          }
+        }
+      }
     }
   } else {
     assert(images.length, 'Body image for ' + id);
@@ -151,6 +158,13 @@ for (const [id, story] of Object.entries(data.stories)) {
   for (const image of images) {
     assert(image.src && image.alt.trim() && image.credit.trim(), 'Image metadata for ' + id);
     assert(html.includes('src="' + esc(image.src) + '"') && html.includes('alt="' + esc(image.alt) + '"'), image.src);
+    if (story.license) {
+      assert.match(image.src, /^images\/[\w-]+\.(?:jpg|png|webp)$/);
+      const figure=(html.match(/<figure>[\s\S]*?<\/figure>/g)||[]).find(f=>f.includes('src="'+esc(image.src)+'"'));
+      assert(figure && figure.replace(/<[^>]*>/g,'').includes(esc(image.credit)), 'Photo credit for '+id);
+      checkLink(figure,'Original photo',esc(image.photoSource));
+      checkLink(figure,esc(image.photoRights.name),esc(image.photoRights.url));
+    }
   }
 }
 // Check a linked source only in this isolated page, leaving the placeholder files alone.

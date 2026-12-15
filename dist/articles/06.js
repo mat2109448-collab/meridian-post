@@ -1,48 +1,44 @@
 post.stories['06'] = {
   "section": "life",
-  "title": "Penang Festival settles into a new home on the mainland",
-  "summary": "Organisers hope to draw 300,000 to 400,000 visitors to Kubang Menerong over the month of December.",
+  "title": "SAI Bhopal Organised 102nd Edition of ‘Sundays on Cycle’: Over 200 Participants",
+  "author": "Ministry of Youth Affairs and Sports",
   "date": "13 Dec 2026",
-  "curated": true,
-  "source": "Bernama via Malay Mail",
-  "url": "https://www.malaymail.com/news/malaysia/2026/12/13/new-home-bigger-crowd-penang-festival-hopes-for-300000-to-400000-visitors-with-tickets-now-available-online/247050",
-  "cover": "images/news-06.svg",
-  "alt": "A Ferris wheel, striped market tents and strings of lights at dusk.",
-  "caption": "The Penang Festival runs at Perda Midtown in Kubang Menerong until 31 December.",
-  "credit": "Illustration by Meridian Post",
+  "source": "Press Information Bureau, India",
+  "url": "https://www.pib.gov.in/PressReleaseIframePage.aspx?PRID=2349103&lang=1&reg=38",
+  "license": {
+    "name": "Copyright policy",
+    "url": "https://www.pib.gov.in/ContentPage.aspx?lang=1&menuid=3622&reg=17"
+  },
+  "subtitle": "Promote Healthy Lifestyle Through 5-Kilometre Cycling Drive",
+  "format": "Press release",
+  "cover": "images/wire-06.jpg",
+  "alt": "Participants at the Sundays on Cycle event in Bhopal",
+  "credit": "Ministry of Youth Affairs and Sports / Press Information Bureau, Government of India",
+  "photoSource": "https://static.pib.gov.in/WriteReadData/userfiles/image/2026/dec/IMG-20261213-WA0018_20261213180401_888d18.jpg",
+  "photoRights": {
+    "name": "Copyright policy",
+    "url": "https://www.pib.gov.in/ContentPage.aspx?lang=1&menuid=3622&reg=17"
+  },
   "blocks": [
     {
       "type": "p",
-      "text": "After more than five decades in Sungai Nibong, the Penang Festival has moved across the water to Seberang Perai. The new site brings the December fair closer to families coming from parts of neighbouring Kedah."
+      "text": "The Sports Authority of India (SAI), Central Regional Centre, Bhopal, in collaboration with the Ministry of Ayush, organised the 102nd edition of ‘Sundays on Cycle’ on Sunday, December 13, 2026, with the theme “Healthy Lifestyle.” The initiative aimed to promote physical fitness, cycling and the adoption of healthy habits in everyday life."
     },
     {
       "type": "p",
-      "text": "Festival committee general manager Khairusany Mohamed Yusof singled out Sungai Petani and Kulim as two towns with easier access to the new venue, Bernama reported."
-    },
-    {
-      "type": "heading",
-      "text": "Getting around the fair"
+      "text": "More than 200 participants from Pt. Khushilal Sharma Government Ayurved Institute, Government Ayurvedic Institute Bhopal, Government Unani Medical College Bhopal and the District Ayush Office enthusiastically participated in the event, covering a distance of 5 kilometres through a cycling drive."
     },
     {
       "type": "p",
-      "text": "Perda Midtown has space for 243 lots across about 43 acres. Visitors can browse goods from local traders, try the carnival games and catch performances by local artists. Food and drinks account for 58 of the lots."
-    },
-    {
-      "type": "facts",
-      "items": [
-        {
-          "term": "1–31 Dec",
-          "detail": "Festival dates in Kubang Menerong"
-        },
-        {
-          "term": "RM5",
-          "detail": "Admission for Malaysians aged 13 and above"
-        }
-      ]
+      "text": "The event was flagged off by Mr. Rajat Sharma, Assistant Director, SAI Bhopal, in the presence of distinguished representatives from various institutions. The dignitaries included Mr. Rajesh Bhavsar, Professor, Pt. Khushilal Sharma Government Ayurved Institute, Bhopal; Dr. Sadiq Hussain, Professor, Government Unani Medical College, Bhopal; and Dr. Rajneesh Maran, Professor, Pt. Khushilal Sharma Government Ayurved Institute, Bhopal, along with other institutional representatives."
     },
     {
       "type": "p",
-      "text": "A buggy service connects the car park to the entrance. Organisers expect the busiest periods to coincide with the school holidays and weekend shows."
+      "text": "Organised under the Fit India Movement, the ‘Sundays on Cycle’ initiative encourages citizens to incorporate regular physical activities, cycling and healthy habits into their daily routines. The campaign aims to create greater awareness about the importance of physical fitness and inspire people to lead healthier and more active lives."
+    },
+    {
+      "type": "p",
+      "text": "Through this collaborative initiative, SAI Bhopal continues to strengthen the connection between sports, healthcare and community participation, reinforcing the collective vision of building a Fitter, Healthier and Stronger India."
     }
   ]
 };

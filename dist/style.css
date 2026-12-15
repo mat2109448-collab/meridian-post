@@ -79,14 +79,16 @@ a.read:hover,.breadcrumb a:hover,footer a:not(.logo):hover{color:var(--orange)}
 .poll-link{display:inline-flex;align-items:center;gap:.55rem}
 .poll-link span{width:1.1rem;height:1rem;background:currentColor;clip-path:polygon(0 100%,0 44%,23% 44%,23% 100%,38% 100%,38% 0,61% 0,61% 100%,76% 100%,76% 25%,100% 25%,100% 100%)}
 .grid{display:grid;gap:1.7rem 2.3%;grid-template-columns:repeat(3,minmax(0,1fr))}
-.card .picture{aspect-ratio:1.94}
+.card .picture{aspect-ratio:1.6}
 .card-meta{display:flex;align-items:center;flex-wrap:wrap;gap:.25rem .75rem;margin:1rem 0 .45rem}
 .card .kicker{font-size:.8rem;letter-spacing:.085em}
 .story-number{font:600 .78rem/1.2 Arial,Helvetica,sans-serif;letter-spacing:.045em;font-variant-numeric:tabular-nums;color:var(--muted);white-space:nowrap}
 .story-number::before{content:"";display:inline-block;width:1px;height:.95em;margin-right:.75rem;background:#a7c9c0;vertical-align:-.1em}
-.card a{display:block}
+.card a{height:100%;display:flex;flex-direction:column}
+.card-copy{display:flex;flex:1;flex-direction:column}
 .card :is(h2,h3){font-size:clamp(1.45rem,1.88vw,1.8rem);line-height:1.16;letter-spacing:-.023em;text-wrap:balance}
 .card p{font:1.1rem/1.45 var(--serif);color:var(--muted);margin-top:.55rem;text-wrap:pretty}
+.publisher{font-size:.87rem;color:var(--muted);margin-top:auto;padding-top:.6rem;line-height:1.4}
 .card{padding-bottom:1.4rem;border-bottom:1px solid var(--line)}
 /* Keep repeated x glyphs apart without changing the typography of finished stories. */
 .draft h1,.draft .prose h2,.card.draft :is(h2,h3){letter-spacing:.045em;word-spacing:.055em}
@@ -132,11 +134,13 @@ figcaption{font-size:.88rem;line-height:1.45;color:var(--muted);margin-top:.65re
 .prose p{font:1.25rem/1.7 var(--serif);text-wrap:pretty}
 .prose h2{font-size:1.9rem;margin-top:2.1rem;line-height:1.2}
 .prose h2+figure{margin-top:1.2rem}
-.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.3rem;max-width:41rem;margin:1.7rem auto;border-block:1px solid var(--line);padding:1.15rem 0}
-.facts div+div{border-left:1px solid var(--line);padding-left:1.3rem}
-.facts dt{font:700 clamp(1.32rem,3vw,1.7rem)/1.15 var(--serif);color:var(--green);letter-spacing:-.02em}
-.facts dd{margin:.45rem 0 0;font-size:1rem;line-height:1.45}
-.facts div{overflow-wrap:anywhere}
+.prose :is(ul,blockquote){max-width:41rem;margin:1.65rem auto;padding-left:1.4rem;font:1.2rem/1.65 var(--serif);overflow-wrap:anywhere}
+.prose li+li{margin-top:.65rem}
+.prose li::marker{color:var(--green)}
+.prose blockquote{border-left:3px solid var(--rule);font-size:1.4rem}
+.prose .read{font-weight:inherit;text-underline-offset:.18em;overflow-wrap:anywhere}
+.prose .related{font:600 1rem/1.5 Arial,Helvetica,sans-serif;border-top:1px solid var(--line);padding-top:1rem}
+.prose img:not([src$=".svg"]){background:transparent}
 .source small{display:block;font-size:.87rem;margin-top:1rem}
 #sources{scroll-margin-top:1rem}
 .source{font-size:.96rem;color:var(--muted);border-top:1px solid var(--line);padding:1rem 0;overflow-wrap:anywhere}
@@ -146,7 +150,6 @@ footer .logo{font-size:1.9rem}
 footer a:last-child{margin-left:auto;font-weight:bold;white-space:nowrap}
 @media(min-width:73rem){
   .lead+.listing .grid{grid-template-columns:repeat(4,minmax(0,1fr));column-gap:1.9%}
-  .lead+.listing .card .picture{aspect-ratio:1.72}
   .lead+.listing .card h3{font-size:clamp(1.28rem,1.62vw,1.47rem)}
   .lead+.listing .card p{font-size:1.05rem}
 }
@@ -168,9 +171,6 @@ footer a:last-child{margin-left:auto;font-weight:bold;white-space:nowrap}
   .card h2{font-size:clamp(1.26rem,2.85vw,1.55rem)}
 }
 @media(max-width:43rem){
-  .facts{gap:.85rem}
-  .facts div+div{padding-left:.85rem}
-  .facts dd{font-size:.93rem}
   .card:not(.draft) .story-number{font-size:.7rem;letter-spacing:0}
   .card:not(.draft) .story-number::before{display:none}
   .page{width:91.5%}
@@ -198,7 +198,8 @@ footer a:last-child{margin-left:auto;font-weight:bold;white-space:nowrap}
   .grid{grid-template-columns:minmax(0,1fr);gap:1rem}
   .card{padding-bottom:1rem}
   .card a{display:grid;grid-template-columns:33% minmax(0,1fr);align-items:center;gap:clamp(.72rem,3.5vw,1.1rem)}
-  .card .picture{aspect-ratio:1.32;width:100%}
+  .card .picture{aspect-ratio:1.32;width:100%;align-self:start}
+  .publisher{font-size:.78rem;padding-top:.4rem}
   .card-meta{margin:0 0 .4rem;gap:.2rem .5rem}
   .card .kicker,.story-number{font-size:.73rem;letter-spacing:.04em}
   .story-number::before{margin-right:.5rem}
@@ -207,6 +208,7 @@ footer a:last-child{margin-left:auto;font-weight:bold;white-space:nowrap}
   .story{margin-top:1.4rem}
   .story h1{font-size:clamp(1.9rem,8.35vw,2.85rem);margin-bottom:.75rem}
   .prose p{font-size:1.13rem;line-height:1.65}
+  .prose :is(ul,blockquote){font-size:1.1rem;margin:1.25rem auto;padding-left:1.15rem}
   .prose h2{font-size:1.6rem}
   .byline{gap:.65rem 1rem;margin:1rem 0 1.1rem;padding-top:.85rem}
   .byline .read{margin-left:0}
