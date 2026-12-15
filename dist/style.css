@@ -132,6 +132,13 @@ figcaption{font-size:.88rem;line-height:1.45;color:var(--muted);margin-top:.65re
 .prose p{font:1.25rem/1.7 var(--serif);text-wrap:pretty}
 .prose h2{font-size:1.9rem;margin-top:2.1rem;line-height:1.2}
 .prose h2+figure{margin-top:1.2rem}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.3rem;max-width:41rem;margin:1.7rem auto;border-block:1px solid var(--line);padding:1.15rem 0}
+.facts div+div{border-left:1px solid var(--line);padding-left:1.3rem}
+.facts dt{font:700 clamp(1.32rem,3vw,1.7rem)/1.15 var(--serif);color:var(--green);letter-spacing:-.02em}
+.facts dd{margin:.45rem 0 0;font-size:1rem;line-height:1.45}
+.facts div{overflow-wrap:anywhere}
+.source small{display:block;font-size:.87rem;margin-top:1rem}
+#sources{scroll-margin-top:1rem}
 .source{font-size:.96rem;color:var(--muted);border-top:1px solid var(--line);padding:1rem 0;overflow-wrap:anywhere}
 .return{justify-content:space-between;margin-top:2.2rem}
 footer.page{border-top:3px solid var(--rule);color:var(--green);margin-top:3rem;display:flex;gap:1rem 1.5rem;align-items:center;padding:1.5rem 0 2.75rem;font-size:.91rem}
@@ -161,6 +168,11 @@ footer a:last-child{margin-left:auto;font-weight:bold;white-space:nowrap}
   .card h2{font-size:clamp(1.26rem,2.85vw,1.55rem)}
 }
 @media(max-width:43rem){
+  .facts{gap:.85rem}
+  .facts div+div{padding-left:.85rem}
+  .facts dd{font-size:.93rem}
+  .card:not(.draft) .story-number{font-size:.7rem;letter-spacing:0}
+  .card:not(.draft) .story-number::before{display:none}
   .page{width:91.5%}
   .logo{font-size:clamp(1.6rem,8.6vw,2.7rem)}
   .top{padding:.6rem 0;border-width:2px}

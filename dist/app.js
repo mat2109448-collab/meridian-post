@@ -49,8 +49,9 @@ function masthead() {
     }
   });
   window.matchMedia('(max-width: 62rem)').addEventListener('change',()=>menu(false));
+  const notice = draftLabel('00') ? ' · The top story and its video are placeholders.' : '';
   document.querySelector('footer').innerHTML = logo +
-    '<span>Preview edition · All stories and media are placeholders.</span><a href="#top">Back to top</a>';
+    '<span>Student edition'+notice+'</span><a href="#top">Back to top</a>';
 }
 function photo(src,alt,lazy=false) {
   return '<img '+(lazy?'loading="lazy" ':'')+'src="'+esc(src||'./images/00.svg')+'" alt="'+esc(alt)+'">';
@@ -60,9 +61,10 @@ function card(id,index) {
   const heading=section?'h2':'h3';
   const draft=draftLabel(id);
   const description=draft?' aria-label="'+esc(label(st)+' · '+draft)+'"':'';
+  const date=st.curated ? '<span class="story-number">'+esc(st.date)+'</span>' : storyNumber(id);
   return `<article class="card${draft?' draft':''}"><a href="${urlFor(id)}"${description}>
     <div class="picture">${photo(st.cover,'',index>=4)}</div>
-    <div class="card-copy"><div class="card-meta"><span class="kicker">${esc(label(st))}</span>${storyNumber(id)}</div>
+    <div class="card-copy"><div class="card-meta"><span class="kicker">${esc(label(st))}</span>${date}</div>
       <${heading}>${esc(st.title)}</${heading}></div></a>
     <p>${esc(st.summary)}</p></article>`;
 }
@@ -186,7 +188,12 @@ function media(item) {
 function block(b) {
   if(b.type==='heading')return '<h2>'+esc(b.text)+'</h2>';
   if(b.type==='p')return '<p>'+esc(b.text)+'</p>';
+  if(b.type==='facts')return '<dl class="facts">'+b.items.map(({term,detail})=>
+    '<div><dt>'+esc(term)+'</dt><dd>'+esc(detail)+'</dd></div>').join('')+'</dl>';
   return media(b);
+}
+function citation(name,url) {
+  return /^https?:\/\//i.test(url||'')?'<a class="read" rel="noopener noreferrer" href="'+esc(url)+'">'+esc(name||'Read original article')+'</a>':esc(name);
 }
 function detail() {
   if(!story) {
@@ -199,16 +206,21 @@ function detail() {
   const firstImage=top && videoIndex!==-1 ? '':media({...st,type:'image',src:st.cover});
   const body=st.blocks.map((item,index)=>index===videoIndex?
     '<div id="video" tabindex="-1">'+media(item)+'</div>':block(item)).join('');
-  const sourceLink=/^https?:\/\//i.test(st.url||'')?'<a class="read" rel="noopener noreferrer" href="'+esc(st.url)+'">'+esc(st.source||'Read original article')+'</a>':esc(st.source);
+  const extra=st.additionalSource;
+  const sourceLink=citation(st.source,st.url)+(extra?' · '+citation(extra.name,extra.url):'');
+  const byline=st.curated
+    ? '<b>News brief</b><span>Source dated '+esc(st.date)+'</span><a class="read" href="#sources">View source'+(extra?'s':'')+'</a>'
+    : (st.author?'<b>By '+esc(st.author)+'</b> ':'')+(st.date?'<span>'+esc(st.date)+'</span>':'');
   const draft=draftLabel(articleId);
   document.title=(draft?draft+' · ':'')+st.title+' | '+siteName;
   main.innerHTML=`<article class="story${draft?' draft':''}">
     <div class="breadcrumb"><a href="./index.html">Home</a><span>/</span><a href="${home(top?'':st.section)}">${esc(label(st))}</a>${storyNumber(articleId)}</div>
     <h1${draft?' aria-label="'+esc(top?draft:label(st)+' · '+draft)+'"':''}>${esc(st.title)}</h1><p class="deck">${esc(st.summary)}</p>
-    <div class="byline">${st.author?'<b>By '+esc(st.author)+'</b>':''} ${st.date?'<span>'+esc(st.date)+'</span>':''}
+    <div class="byline">${byline}
       ${top?'<a class="read" href="#quiz">Take the quiz</a>':''}</div>
     <div class="prose">${firstImage}${body}</div>
-    ${sourceLink?'<div class="source">Source: '+ sourceLink+'</div>':''}
+    ${sourceLink?'<div class="source"><span id="sources">'+(extra?'Sources':'Source')+'</span> · '+sourceLink+
+      (st.curated?'<small>Meridian Post used AI to summarise the linked reporting and create the illustration.</small>':'')+'</div>':''}
     ${top?formBox('News quiz','quiz'):''}
     <div class="return"><a class="read" href="./index.html">Back to home</a>
       ${top?'':'<a class="read" href="'+home(st.section)+'">More in '+esc(label(st))+'</a>'}</div>

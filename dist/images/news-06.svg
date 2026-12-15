@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540">
+<defs>
+ <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#243660"/><stop offset=".4" stop-color="#975d84"/><stop offset=".78" stop-color="#ff9b69"/><stop offset="1" stop-color="#ffd099"/></linearGradient>
+ <linearGradient id="tent" x2="0" y2="1"><stop stop-color="#fff4b5"/><stop offset="1" stop-color="#fa995d"/></linearGradient>
+ <pattern id="stars" width="174" height="139" patternUnits="userSpaceOnUse"><path fill="#ffecc0" d="M25 15l1 6 5 1-5 1-1 6-1-6-5-1 5-1Z"/><circle cx="94" cy="63" r="2" fill="#faedbb"/><circle cx="158" cy="105" r="1.5" fill="white"/></pattern>
+ <g id="booth">
+  <rect x="-118" y="-5" width="236" height="120" fill="#103d4a"/>
+  <rect x="-101" y="8" width="202" height="68" fill="url(#tent)"/>
+  <path fill="#ff7047" d="M-138 0L0-110L138 0Z"/>
+  <path fill="#fff0c5" d="M-100 0L0-110L-50 0ZM6 0L0-110L53 0ZM90 0L0-110L132 0Z"/>
+  <path d="M0-110V-146L44-134L0-124" fill="#ffcb58" stroke="#25294c" stroke-width="3"/>
+  <path stroke="#204254" stroke-width="9" d="M-138 0H138"/>
+  <path stroke="#fff4b6" stroke-width="8" stroke-linecap="round" stroke-dasharray="1 21" d="M-122 4H122"/>
+  <path fill="#8c4853" d="M-50 70l12-21v-9l11-8 8 6 1 16 19 20H-75l-10-5v-6h23ZM39 76V54h46v22ZM10 61h21v15H10Z"/>
+  <path d="M-107 71H107" stroke="#ffc45a" stroke-width="8"/>
+ </g>
+ <g id="car"><path fill="#322f4e" d="M-16-6H16L13 11H-13Z"/><path fill="#ffe495" d="M-11-3H-2V4H-11ZM2-3H11V4H2Z"/><path d="M-15-7H15" fill="none" stroke="#ff8051" stroke-width="5"/></g>
+ <g id="spoke"><path d="M0-192V0" stroke="#f6c3a0" stroke-width="2"/><path fill="none" stroke-width="1.5" stroke="#f4a778" d="M0-177L48-148L0-100L-48-148Z"/><circle cy="-116" r="3.8" fill="#ffdf8e"/></g>
+ <g id="person" fill="#112d41"><circle cy="-46" r="13"/><path d="M-25 10L-20-24Q0-49 20-24L26 10Z"/></g>
+</defs>
+<rect width="960" height="540" fill="url(#sky)"/>
+<rect width="960" height="320" fill="url(#stars)"/>
+<circle cx="754" cy="184" r="76" fill="#ffe1a3"/>
+<path fill="#53476a" d="M0 331L177 239L229 279L307 253L479 324L745 244L873 283L960 230V445H0Z"/>
+<g transform="translate(449 251)">
+  <g fill="none" stroke="#322e57" stroke-width="9"><circle r="191"/><circle r="151" stroke-width="4"/></g>
+  <use href="#spoke" transform="rotate(0)"/>
+<use href="#spoke" transform="rotate(18)"/>
+<use href="#spoke" transform="rotate(36)"/>
+<use href="#spoke" transform="rotate(54)"/>
+<use href="#spoke" transform="rotate(72)"/>
+<use href="#spoke" transform="rotate(90)"/>
+<use href="#spoke" transform="rotate(108)"/>
+<use href="#spoke" transform="rotate(126)"/>
+<use href="#spoke" transform="rotate(144)"/>
+<use href="#spoke" transform="rotate(162)"/>
+<use href="#spoke" transform="rotate(180)"/>
+<use href="#spoke" transform="rotate(198)"/>
+<use href="#spoke" transform="rotate(216)"/>
+<use href="#spoke" transform="rotate(234)"/>
+<use href="#spoke" transform="rotate(252)"/>
+<use href="#spoke" transform="rotate(270)"/>
+<use href="#spoke" transform="rotate(288)"/>
+<use href="#spoke" transform="rotate(306)"/>
+<use href="#spoke" transform="rotate(324)"/>
+<use href="#spoke" transform="rotate(342)"/>
+  <circle fill="none" r="177" stroke="#ffda72" stroke-width="6" stroke-dasharray="3 8" stroke-linecap="round"/>
+  <use href="#car" transform="rotate(0) translate(0 -192) rotate(0)"/>
+<use href="#car" transform="rotate(18) translate(0 -192) rotate(-18)"/>
+<use href="#car" transform="rotate(36) translate(0 -192) rotate(-36)"/>
+<use href="#car" transform="rotate(54) translate(0 -192) rotate(-54)"/>
+<use href="#car" transform="rotate(72) translate(0 -192) rotate(-72)"/>
+<use href="#car" transform="rotate(90) translate(0 -192) rotate(-90)"/>
+<use href="#car" transform="rotate(108) translate(0 -192) rotate(-108)"/>
+<use href="#car" transform="rotate(126) translate(0 -192) rotate(-126)"/>
+<use href="#car" transform="rotate(144) translate(0 -192) rotate(-144)"/>
+<use href="#car" transform="rotate(162) translate(0 -192) rotate(-162)"/>
+<use href="#car" transform="rotate(180) translate(0 -192) rotate(-180)"/>
+<use href="#car" transform="rotate(198) translate(0 -192) rotate(-198)"/>
+<use href="#car" transform="rotate(216) translate(0 -192) rotate(-216)"/>
+<use href="#car" transform="rotate(234) translate(0 -192) rotate(-234)"/>
+<use href="#car" transform="rotate(252) translate(0 -192) rotate(-252)"/>
+<use href="#car" transform="rotate(270) translate(0 -192) rotate(-270)"/>
+<use href="#car" transform="rotate(288) translate(0 -192) rotate(-288)"/>
+<use href="#car" transform="rotate(306) translate(0 -192) rotate(-306)"/>
+<use href="#car" transform="rotate(324) translate(0 -192) rotate(-324)"/>
+<use href="#car" transform="rotate(342) translate(0 -192) rotate(-342)"/>
+  <path fill="none" d="M-108 235L0 0L108 235" stroke="#243354" stroke-width="19"/>
+  <path fill="none" d="M-108 235L0 0L108 235" stroke="#fa8661" stroke-width="5"/>
+  <circle r="36" fill="#382f52"/><circle r="28" fill="#ff7249"/><circle r="20" stroke="#ffe891" stroke-width="10" stroke-dasharray="3 4" fill="#dc5947"/><circle r="10" fill="#fff7c6"/>
+</g>
+<path d="M0 366Q70 296 143 338T281 356Q362 343 431 398Q515 360 622 364Q675 311 726 342Q842 263 960 320V540H0Z" fill="#1b4959"/>
+<use href="#booth" transform="translate(268 422) scale(.84)"/>
+<use href="#booth" transform="translate(721 403) scale(1.11)"/>
+<use href="#booth" transform="translate(38 394) scale(1.25)"/>
+<use href="#booth" transform="translate(941 368) scale(1.22)"/>
+<g fill="none" stroke="#1b2944" stroke-width="4"><path id="wire" d="M-10 50Q356 389 974 17"/></g>
+<use href="#wire" fill="none" stroke="#ffe996" stroke-dasharray="1 39" stroke-width="12" stroke-linecap="round" transform="translate(0 6)"/>
+<use href="#person" transform="translate(0 501) scale(0.60)"/>
+<use href="#person" transform="translate(51 522) scale(1.04)"/>
+<use href="#person" transform="translate(102 503) scale(1.48)"/>
+<use href="#person" transform="translate(153 524) scale(0.99)"/>
+<use href="#person" transform="translate(204 505) scale(1.43)"/>
+<use href="#person" transform="translate(255 526) scale(0.94)"/>
+<use href="#person" transform="translate(306 507) scale(1.38)"/>
+<use href="#person" transform="translate(357 528) scale(0.89)"/>
+<use href="#person" transform="translate(408 509) scale(1.33)"/>
+<use href="#person" transform="translate(459 530) scale(0.84)"/>
+<use href="#person" transform="translate(510 511) scale(1.28)"/>
+<use href="#person" transform="translate(561 532) scale(0.79)"/>
+<use href="#person" transform="translate(612 513) scale(1.23)"/>
+<use href="#person" transform="translate(663 534) scale(0.74)"/>
+<use href="#person" transform="translate(714 515) scale(1.18)"/>
+<use href="#person" transform="translate(765 536) scale(0.69)"/>
+<use href="#person" transform="translate(816 517) scale(1.13)"/>
+<use href="#person" transform="translate(867 538) scale(0.64)"/>
+<use href="#person" transform="translate(918 519) scale(1.08)"/>
+<use href="#person" transform="translate(969 540) scale(1.52)"/>
+<path d="M0 498Q369 524 557 502T960 509V540H0Z" fill="#112d41"/>
+</svg>
