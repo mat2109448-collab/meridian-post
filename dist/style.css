@@ -31,6 +31,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,.skip:focus{outline:3px
 .feature{position:relative;display:grid;min-height:clamp(20rem,28.6vw,25.9rem)}
 .watch{position:absolute;z-index:2;bottom:1.25rem;left:1.25rem;display:flex;align-items:center;gap:.65rem;background:var(--paper);padding:.7rem 1rem;color:var(--green);font-size:.92rem;font-weight:bold;min-height:44px}
 .watch span{width:0;height:0;border-block:6px solid transparent;border-left:10px solid var(--orange)}
+.watch small{color:var(--muted);font-size:.86em;font-variant-numeric:tabular-nums;border-left:1px solid var(--line);padding-left:.65rem}
 .watch:hover{background:var(--mint);color:var(--hover)}
 .picture img{height:100%;position:absolute;inset:0;transition:transform .35s ease-out}
 
@@ -96,6 +97,7 @@ a.read:hover,.breadcrumb a:hover,footer a:not(.logo):hover{color:var(--orange)}
 .lead.draft p,.card.draft p,.draft .deck{text-wrap:balance}
 #poll{margin-top:2.75rem}
 #poll,#video,#quiz{scroll-margin-top:1.5rem}
+#video:focus-visible{outline:2px solid var(--green);outline-offset:5px}
 .engage{background:var(--mint);color:var(--green);padding:clamp(1.4rem,3.5vw,3rem);border-top:3px solid var(--rule)}
 .engage h2{margin-bottom:1.25rem}
 #interaction{outline:none;scroll-margin:1.5rem}

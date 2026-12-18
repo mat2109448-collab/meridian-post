@@ -6,6 +6,12 @@
 !/.gitattributes
 !/check.cjs
 !/dist/
+!/field-report/
+/field-report/*
+!/field-report/part-0[1-7].bin
+!/field-report/README.md
+# Reassembled during local checks and the Pages build.
+/dist/videos/journey-of-wonders.mp4
 
 # Keep development notes, coursework and private files out of published assets.
 *.doc

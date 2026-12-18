@@ -20,9 +20,9 @@ window.post = {
     choices: ['Read the article', 'Watch a video', 'Explore photos']
   },
   quiz: [
-    {q:'Which section features this story?',choices:['Business','Top story','Lifestyle'],correct:1,why:'The homepage labels the lead article “Top story”.'},
-    {q:'Which type of media appears just below the introduction?',choices:['A video','A map','A chart'],correct:0,why:'The field report slot contains a short video placeholder.'},
-    {q:'How many news sections are listed alongside Home?',choices:['Two','Three','Four'],correct:2,why:'The navigation lists four sections.'}
+    {q:'Where can visitors collect all four stamps?',choices:['New Precinct','Level 2 Centre Court','Parkson'],correct:1,why:'All four stops are in Centre Court at Pavilion Kuala Lumpur.'},
+    {q:'Which space in the passport has the envelope stamp in the field report?',choices:['Hogwarts Letters','Hogwarts Express','Sorting Hat'],correct:0,why:'The close-up shows the envelope stamp in the Hogwarts Letters space.'},
+    {q:'When is the last day of Journey of Wonders?',choices:['24 December 2026','25 December 2026','3 January 2027'],correct:2,why:'The display runs daily from 10 a.m. to 10 p.m. until 3 January 2027.'}
   ],
   stories: {}
 };

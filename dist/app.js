@@ -76,10 +76,11 @@ function isVideo(item) {
 function lead() {
   const st=stories['00'];
   const draft=draftLabel('00');
+  const report=st.blocks.find(isVideo);
   return `<article class="lead${draft?' draft':''}">
     <div class="feature">
       <a class="picture" aria-label="Open top story" href="${urlFor('00')}">${photo(st.cover,st.alt)}</a>
-      ${st.blocks.some(isVideo)?'<a class="watch" href="'+urlFor('00')+'#video"><span aria-hidden="true"></span>Watch video</a>':''}
+      ${report?'<a class="watch" href="'+urlFor('00')+'#video"><span aria-hidden="true"></span>Watch video'+(report.duration?'<small>'+esc(report.duration)+'</small>':'')+'</a>':''}
     </div>
     <div class="lead-copy">
       <div class="kicker">Top story</div>
@@ -190,7 +191,8 @@ function media(item) {
     embed=photo(item.src,item.alt,true);
   } else if(item.type==='video'){
     const src=esc(item.src);
-    embed=`<video controls playsinline preload="metadata" aria-label="${esc(item.label||item.caption||'Video')}" src="${src}">Video playback is unavailable.</video>
+    const poster=item.poster?' poster="'+esc(item.poster)+'"':'';
+    embed=`<video controls playsinline preload="metadata"${poster} aria-label="${esc(item.label||item.caption||'Video')}" src="${src}">Video playback is unavailable.</video>
       <div class="video-error" role="alert" hidden>Video playback is unavailable. <button type="button">Retry video</button></div>`;
   } else if(item.type==='embed' && approvedEmbed.test(item.src)){
     embed=`<iframe title="${esc(item.caption||'Video')}" src="${esc(item.src)}" loading="lazy" allowfullscreen></iframe>`;

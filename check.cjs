@@ -1,9 +1,30 @@
 'use strict';
 const vm = require('node:vm');
 const fs = require('node:fs');
+const {createHash} = require('node:crypto');
+const path = require('node:path');
 const assert = require('node:assert/strict');
 process.chdir(__dirname);
-if (fs.existsSync('dist/index.html')) process.chdir('dist');
+const inRepo = fs.existsSync('dist/index.html');
+if (inRepo) process.chdir('dist');
+
+// Pages packages dist after this check. Keep the transport parts out of the website.
+function prepareReport() {
+  const dest = 'videos/journey-of-wonders.mp4';
+  const expected = '75b7ec9f6353014610b64f7da85bafa4f78dcf1b840620d88d2b7a9c9c314b21';
+  const digest = bytes => createHash('sha256').update(bytes).digest('hex');
+  if (inRepo) {
+    const parts = Array.from({length:7}, (_,i) =>
+      fs.readFileSync(path.join(__dirname, 'field-report', 'part-0' + (i+1) + '.bin')));
+    const video = Buffer.concat(parts);
+    assert.equal(digest(video), expected, 'The field report parts do not match the approved MP4');
+    if (!fs.existsSync(dest)) {
+      fs.mkdirSync('videos', {recursive:true});
+      fs.writeFileSync(dest, video, {flag:'wx'});
+    }
+  }
+  assert.equal(digest(fs.readFileSync(dest)), expected, 'Check the local report before replacing it');
+}
 
 // Run the same deferred scripts as the static pages. Layout and playback need a browser.
 class Widget {
@@ -45,7 +66,7 @@ function page(name, query = '') {
   assert.doesNotMatch(rendered, /\bundefined\b/);
   assert.match(rendered, /id="top"/);
   checkLink(doc.querySelector('footer').innerHTML, 'Back to top', '#top');
-  for (const [, ref] of rendered.matchAll(/\b(?:href|src)="([^"]*)"/g)) {
+  for (const [, ref] of rendered.matchAll(/\b(?:href|src|poster)="([^"]*)"/g)) {
     if (ref.startsWith('#') || /^https?:\/\//i.test(ref)) continue;
     const path = ref.split(/[?#]/)[0];
     assert(fs.existsSync(path) && fs.statSync(path).isFile(), 'Missing file: ' + ref);
@@ -86,6 +107,10 @@ const allIds = ['00', ...Object.values(groups).flat()].sort();
 assert.deepEqual(Object.keys(data.sections).sort(), Object.keys(groups).sort());
 assert.deepEqual(Object.keys(data.stories).sort(), allIds);
 assert.equal(data.stories['00'].section, 'top');
+const report = data.stories['00'].blocks.find(item=>item.type==='video');
+if (report?.src==='videos/journey-of-wonders.mp4') prepareReport();
+assert.doesNotMatch(front.html, /Xxxxx|XX Xxx XXXX/);
+assert.doesNotMatch(JSON.stringify(data.quiz), /placeholder/i);
 checkListing(front.html, allIds);
 checkLink(front.header.innerHTML, 'Home', 'index.html');
 checkLink(front.html, 'Reader poll', '#poll');
@@ -116,6 +141,11 @@ for (const [id, story] of Object.entries(data.stories)) {
   assert.equal(/<video\b/.test(html), top);
   if (top) {
     assert.match(html, /<video\b[^>]*\bcontrols\b/);
+    assert.doesNotMatch(html, /Xxxxx|XX Xxx XXXX|placeholder\.mp4/);
+    assert(report?.poster && html.includes('poster="'+esc(report.poster)+'"'));
+    assert(html.includes('src="'+esc(report.src)+'"'));
+    assert(story.subtitle && html.includes(esc(story.subtitle)));
+    for (const b of story.blocks.filter(item=>item.type==='p')) assert(html.includes(esc(b.text)));
     assert.match(html, /id="video"/);
     assert.match(html, /id="quiz"/);
     checkLink(html, 'Take the quiz', '#quiz');
