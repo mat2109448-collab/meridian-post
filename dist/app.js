@@ -1,13 +1,14 @@
 'use strict';
-const {name: siteName, stories, sections, poll, storyPoll, placeholder} = window.post;
+const {name: siteName, stories, sections, team, poll, storyPoll, placeholder} = window.post;
 const ids = Object.keys(stories).sort();
 const params = new URLSearchParams(location.search);
 const articlePage = document.body.dataset.page === 'article';
+const aboutPage = document.body.dataset.page === 'about';
 const articleId = params.get('id');
 const story = articlePage && ids.includes(articleId) ? stories[articleId] : null;
 const chosen = params.get('section');
 const section = Object.keys(sections).includes(chosen) ? chosen : '';
-const active = articlePage ? (story?.section === 'top' ? '' : story?.section) : section;
+const active = aboutPage ? null : articlePage ? (story?.section === 'top' ? '' : story?.section) : section;
 const main = document.getElementById('main');
 
 function esc(value) {
@@ -49,9 +50,49 @@ function masthead() {
     }
   });
   window.matchMedia('(max-width: 62rem)').addEventListener('change',()=>menu(false));
-  const notice = draftLabel('00') ? ' · The top story and its video are placeholders.' : '';
-  document.querySelector('footer').innerHTML = logo +
-    '<span>Student edition'+notice+'</span><a href="#top">Back to top</a>';
+}
+function siteFooter() {
+  // The directory is a preview. Only About Us has a destination.
+  const groups=[
+    ['Subscriptions','Digital Access','Newsstand'],
+    ['Advertising','Our Rate Card','Classifieds'],
+    ['Company Info','About Us','Job Opportunities','Investor Relations'],
+    ['Help','Contact Us','FAQs'],
+    ['Policies','Privacy Statement','Terms & Conditions']
+  ];
+  const directory=groups.map(([title,...items])=>
+    `<section><h2>${esc(title)}</h2><ul>${items.map(item=>
+      '<li>'+(item==='About Us'
+        ? '<a href="./about.html"'+(aboutPage?' aria-current="page"':'')+'>About Us</a>'
+        : esc(item))+'</li>').join('')}</ul></section>`
+  ).join('');
+  document.querySelector('footer').innerHTML=`
+    <div class="footer-inner page">
+      <div class="footer-directory">${directory}</div>
+      <div class="footer-media" aria-hidden="true">
+        <img src="./images/footer-social.svg" width="202" height="32" alt="">
+        <img src="./images/footer-stores.svg" width="376" height="38" alt="">
+      </div>
+      <div class="footer-newsletter" aria-hidden="true">
+        <strong>Subscribe to our free newsletter</strong>
+        <div><span>Enter your email address</span><b>Subscribe</b></div>
+      </div>
+    </div>
+    <div class="footer-base">Copyright © 2026 ${esc(siteName)}<span>Student edition</span></div>`;
+}
+function aboutUs() {
+  document.title='About Us | '+siteName;
+  const members=team.map(({photo:src,name,work},i)=>`
+    <li class="team-member">
+      ${photo(src||'./images/team-placeholder.svg',src?name:'Team member '+(i+1)+' photo placeholder')}
+      <h3>${esc(name||placeholder.author)}</h3>
+      <p>${esc(work||'Xxxxx xxxxxxx')}</p>
+    </li>`).join('');
+  main.innerHTML=`<h1>About Us</h1>
+    <section aria-labelledby="team-title">
+      <h2 id="team-title" class="kicker">Our team</h2>
+      <ul class="team-grid">${members}</ul>
+    </section>`;
 }
 function photo(src,alt,lazy=false) {
   return '<img '+(lazy?'loading="lazy" ':'')+'src="'+esc(src||'./images/00.svg')+'" alt="'+esc(alt)+'">';
@@ -231,7 +272,9 @@ function detail() {
 document.addEventListener('error',e=>{
   const target=e.target;
   if(target.tagName==='IMG' && !target.dataset.fallback) {
-    target.dataset.fallback='1';target.src='./images/00.svg';target.alt='Image placeholder';
+    target.dataset.fallback='1';
+    target.src=target.closest?.('.team-member')?'./images/team-placeholder.svg':'./images/00.svg';
+    target.alt='Image placeholder';
   }
   if(target.tagName==='VIDEO') {
     const notice=target.nextElementSibling;
@@ -244,4 +287,7 @@ document.addEventListener('error',e=>{
   }
 },true);
 masthead();
-if(articlePage)detail();else frontPage();
+siteFooter();
+if(aboutPage)aboutUs();
+else if(articlePage)detail();
+else frontPage();

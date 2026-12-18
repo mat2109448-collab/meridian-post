@@ -57,15 +57,17 @@ function page(name, query = '') {
     FormData: class { constructor(form) { return {get: k => form[k] ?? null}; } }
   });
   ctx.window = ctx;
-  for (const [, file] of index.matchAll(/<script\b[^>]*\bsrc="([^"]+)"/g)) {
+  for (const [, src] of index.matchAll(/<script\b[^>]*\bsrc="([^"]+)"/g)) {
+    const file = src.split(/[?#]/)[0];
     vm.runInContext(fs.readFileSync(file, 'utf8'), ctx, {filename: file});
   }
   const html = doc.getElementById('main').innerHTML;
   const header = doc.querySelector('header');
-  const rendered = [index, header.innerHTML, html, doc.querySelector('footer').innerHTML].join('\n');
+  const footer = doc.querySelector('footer').innerHTML;
+  const rendered = [index, header.innerHTML, html, footer].join('\n');
   assert.doesNotMatch(rendered, /\bundefined\b/);
   assert.match(rendered, /id="top"/);
-  checkLink(doc.querySelector('footer').innerHTML, 'Back to top', '#top');
+  checkFooter(footer);
   for (const [, ref] of rendered.matchAll(/\b(?:href|src|poster)="([^"]*)"/g)) {
     if (ref.startsWith('#') || /^https?:\/\//i.test(ref)) continue;
     const path = ref.split(/[?#]/)[0];
@@ -82,6 +84,35 @@ function links(html) {
 }
 function checkLink(html, label, href) {
   assert(links(html).some(a => a.href === href && a.text.includes(label)), label + ' → ' + href);
+}
+function checkFooter(footer) {
+  assert.equal((footer.match(/<a\b/gi) || []).length, 1, 'Only About Us should be linked in the footer');
+  checkLink(footer, 'About Us', 'about.html');
+  assert.doesNotMatch(footer, /<(?:button|form|input|select|textarea)\b|\bonclick\s*=|role="(?:button|link)"/i);
+  for (const label of ['Subscriptions', 'Advertising', 'Company Info', 'Help', 'Policies', 'Subscribe', 'Meridian Post']) {
+    assert(footer.includes(label), 'Missing footer text: ' + label);
+  }
+  assert.match(footer, /©|&copy;|copyright/i);
+  assert.match(footer, /<img\b[^>]*src="(?:\.\/)?images\/footer-social\.svg(?:\?[^"]*)?"/);
+  assert.match(footer, /<img\b[^>]*src="(?:\.\/)?images\/footer-stores\.svg(?:\?[^"]*)?"/);
+}
+function checkAbout() {
+  const {html, header} = page('about');
+  checkLink(header.innerHTML, 'Home', 'index.html');
+  assert.match(html, /<h1\b[^>]*>\s*About Us\s*<\/h1>/i);
+  const list = html.match(/<(?:ul|ol)\b[^>]*class="team-grid"[^>]*>([\s\S]*?)<\/(?:ul|ol)>/)?.[1];
+  assert(list, 'Missing team list');
+  const members = list.match(/<li\b[^>]*class="team-member"[^>]*>[\s\S]*?<\/li>/g) || [];
+  assert.equal(members.length, 6, 'About Us should show six team members');
+  for (const [i, member] of members.entries()) {
+    const profile = data.team[i];
+    const photo = profile.photo || './images/team-placeholder.svg';
+    assert(member.includes('src="' + esc(photo) + '"'));
+    if (profile.name) assert(member.includes('<h3>' + esc(profile.name) + '</h3>'));
+    else assert.match(member, /<h3\b[^>]*>\s*x[x\s]*<\/h3>/i);
+    if (profile.work) assert(member.includes('<p>' + esc(profile.work) + '</p>'));
+    else assert.match(member, /<p\b[^>]*>\s*x[x\s]*<\/p>/i);
+  }
 }
 function checkListing(html, ids) {
   const stories = links(html).filter(a => a.href.startsWith('article.html?'));
@@ -102,6 +133,7 @@ function checkListing(html, ids) {
 }
 const front = page('index');
 const {post: data, esc, media} = front.ctx;
+checkAbout();
 const groups = {my: ['01','05','09'], life: ['02','06','10'], biz: ['03','07','11'], arts: ['04','08','12']};
 const allIds = ['00', ...Object.values(groups).flat()].sort();
 assert.deepEqual(Object.keys(data.sections).sort(), Object.keys(groups).sort());
@@ -258,4 +290,4 @@ function checkPoll(view, config) {
 }
 checkPoll(front, data.poll);
 checkPoll(page('article', '?id=00'), data.storyPoll);
-console.log('PASS: 13 stories, four sections, links, sources, media, menu, invalid routes and both reader polls with vote changes.');
+console.log('PASS: 13 stories, four sections, footer, six team members, links, sources, media, menu, invalid routes and both reader polls with vote changes.');

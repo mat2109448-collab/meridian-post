@@ -69,7 +69,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,.skip:focus{outline:3px
 .read,.breadcrumb a{font-weight:700;color:var(--green);text-decoration:underline;text-underline-offset:.34em;text-decoration-thickness:1px}
 .lead-copy .read{font-size:1.08rem;display:inline-flex;gap:.75rem;align-items:center;text-decoration-thickness:2px}
 .lead-copy .read::after{content:"";width:1.2rem;height:1rem;background:currentColor;clip-path:polygon(0 44%,78% 44%,48% 10%,57% 0,100% 50%,57% 100%,48% 90%,78% 56%,0 56%)}
-a.read:hover,.breadcrumb a:hover,footer a:not(.logo):hover{color:var(--orange)}
+a.read:hover,.breadcrumb a:hover{color:var(--orange)}
 .lead h1 a:hover,.card a:hover :is(h2,h3){color:var(--green);text-decoration:underline;text-decoration-thickness:1.6px;text-underline-offset:.105em}
 @media(hover:hover) and (prefers-reduced-motion:no-preference){
   .card a:hover img,.lead .picture:hover img{transform:scale(1.028)}
@@ -148,9 +148,39 @@ figcaption{font-size:.88rem;line-height:1.45;color:var(--muted);margin-top:.65re
 #sources{scroll-margin-top:1rem}
 .source{font-size:.96rem;color:var(--muted);border-top:1px solid var(--line);padding:1rem 0;overflow-wrap:anywhere}
 .return{justify-content:space-between;margin-top:2.2rem}
-footer.page{border-top:3px solid var(--rule);color:var(--green);margin-top:3rem;display:flex;gap:1rem 1.5rem;align-items:center;padding:1.5rem 0 2.75rem;font-size:.91rem}
-footer .logo{font-size:1.9rem}
-footer a:last-child{margin-left:auto;font-weight:bold;white-space:nowrap}
+/* Team directory */
+.about{max-width:64rem;text-align:center;padding-block:clamp(2.1rem,4vw,3.5rem) .5rem}
+.about h1{font-size:clamp(2.55rem,5vw,4.1rem)}
+.about .kicker{display:flex;align-items:center;justify-content:center;gap:1rem;margin:1.4rem 0 2rem;font-family:Arial,Helvetica,sans-serif}
+.about .kicker::before,.about .kicker::after{content:"";height:1px;background:var(--line);flex:1}
+.team-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2.3rem 2rem;padding:0;margin:0;list-style:none}
+.team-member img{width:clamp(8.5rem,14vw,11rem);aspect-ratio:1;border-radius:50%;margin:0 auto 1rem;object-fit:cover}
+.team-member h3{font-size:clamp(1.28rem,2.2vw,1.65rem);letter-spacing:0;line-height:1.2}
+.team-member p{color:var(--muted);margin-top:.3rem;font-size:1rem}
+
+/* Full-width footer. The preview rows contain no live forms or external links. */
+.site-footer{margin-top:3rem;color:#cecece;background:#2e2e2e;font-size:.9rem}
+.footer-inner{max-width:56rem;padding-block:2.6rem 2.4rem}
+.footer-directory{display:flex;justify-content:space-between;gap:1.5rem}
+.footer-directory h2{font:700 .97rem/1.4 Arial,Helvetica,sans-serif;letter-spacing:0;color:#fff;margin:0 0 .65rem}
+.footer-directory ul{list-style:none;margin:0;padding:0}
+.footer-directory li{line-height:1.5;overflow-wrap:anywhere}
+.footer-directory li+li{margin-top:.42rem}
+.footer-directory a{display:inline-flex;align-items:center;gap:.5rem;min-height:1.6rem;color:#fff;font-weight:700;text-decoration:underline;text-decoration-color:#66d3bc;text-underline-offset:.25rem;position:relative}
+.footer-directory a::before{content:"";position:absolute;inset:-.55rem -.4rem}
+.footer-directory a::after{content:"";width:.38rem;height:.38rem;transform:rotate(45deg);border:solid #66d3bc;border-width:2px 2px 0 0}
+.footer-directory a:is(:hover,:focus-visible,[aria-current]){color:#81ead3}
+.footer-directory a:focus-visible{outline-color:#81ead3}
+.footer-media{margin:2.2rem 0 1.85rem;display:flex;align-items:center;justify-content:center;gap:1.5rem}
+.footer-media img{width:auto;max-width:100%;height:auto;background:none}
+.footer-newsletter{display:flex;align-items:center;justify-content:center;gap:1rem}
+.footer-newsletter strong{font-weight:600;color:#eee}
+.footer-newsletter div{display:flex;align-items:stretch;flex:1;max-width:32rem;background:#fff;color:#626262}
+.footer-newsletter span,.footer-newsletter b{padding:.68rem 1rem}
+.footer-newsletter span{flex:1}
+.footer-newsletter b{background:#080808;color:#fff;padding-inline:1.5rem}
+.footer-base{padding:1rem;background:#232323;text-align:center;color:#ddd;font-size:.81rem}
+.footer-base span::before{content:"·";margin-inline:.7rem;color:#aaa}
 @media(min-width:73rem){
   .lead+.listing .grid{grid-template-columns:repeat(4,minmax(0,1fr));column-gap:1.9%}
   .lead+.listing .card h3{font-size:clamp(1.28rem,1.62vw,1.47rem)}
@@ -172,6 +202,8 @@ footer a:last-child{margin-left:auto;font-weight:bold;white-space:nowrap}
 @media(43rem < width <= 62rem){
   .listing:first-child .grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:1.15rem}
   .card h2{font-size:clamp(1.26rem,2.85vw,1.55rem)}
+  .footer-directory{gap:1rem;font-size:.84rem}
+  .footer-directory h2{font-size:.9rem}
 }
 @media(max-width:43rem){
   .card:not(.draft) .story-number{font-size:.7rem;letter-spacing:0}
@@ -217,12 +249,32 @@ footer a:last-child{margin-left:auto;font-weight:bold;white-space:nowrap}
   .byline .read{margin-left:0}
   .choices{grid-template-columns:minmax(0,1fr);gap:.55rem}
   .engage button{width:100%}
-  footer.page{flex-wrap:wrap;padding-bottom:2rem}
-  footer .logo{font-size:min(6.6vw,1.7rem)}
-  footer>span{order:3;width:100%;font-size:.86rem}
+  .team-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:1.9rem .9rem}
+  .about .kicker{margin:1.1rem 0 1.55rem}
+  .team-member img{width:min(31vw,9rem);margin-bottom:.75rem}
+  .team-member h3{font-size:clamp(1.06rem,4.6vw,1.38rem)}
+  .team-member p{font-size:.9rem}
+  .site-footer{margin-top:2.25rem}
+  .footer-inner{padding-block:2rem}
+  .footer-directory{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.5rem 1rem}
+  .footer-directory h2{margin-bottom:.45rem}
+  .footer-directory li+li{margin-top:.3rem}
+  .footer-directory section:last-child{grid-column:1/-1}
+  .footer-directory section:last-child ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
+  .footer-directory section:last-child li{margin:0}
+  .footer-media,.footer-newsletter{flex-direction:column}
+  .footer-media{gap:1.1rem;padding-top:1.4rem;border-top:1px solid #4d4d4d;margin:1.7rem 0 1.55rem}
+  .footer-newsletter{gap:.7rem}
+  .footer-newsletter div{width:100%;flex:auto;font-size:.85rem}
+  .footer-newsletter span,.footer-newsletter b{padding:.7rem .8rem}
 }
 @media(max-width:23rem){
   .bar{flex-wrap:wrap}
   .bar .read{min-height:2rem;display:inline-flex;align-items:center}
   .byline{font-size:.875rem}
+  .footer-directory{font-size:.83rem}
+  .footer-directory h2{font-size:.91rem}
+  .footer-newsletter div{font-size:.8rem}
+  .footer-base span{display:block}
+  .footer-base span::before{content:none}
 }

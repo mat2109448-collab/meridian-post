@@ -1,6 +1,15 @@
 window.post = {
   name: 'Meridian Post',
   sections: {my:'Malaysia',life:'Lifestyle',biz:'Business',arts:'Entertainment'},
+  // About Us, in reading order. Photo paths are relative to about.html.
+  team: [
+    {photo:'', name:'', work:''},
+    {photo:'', name:'', work:''},
+    {photo:'', name:'', work:''},
+    {photo:'', name:'', work:''},
+    {photo:'', name:'', work:''},
+    {photo:'', name:'', work:''}
+  ],
   // Shared preview copy. Replace a reference in an individual article to fill that field.
   placeholder: {
     leadTitle: 'Xxxxx xxxxxx xxxx xxxxxxx xxx xxxxx xxxxxx',
