@@ -1,7 +1,7 @@
 post.stories['00'] = {
   "section": "top",
   "title": "Pavilion KL Hosts a Harry Potter Stamp Trail for Christmas",
-  "author": "Meridian Post",
+  "author": "Zhi Yung",
   "date": "18 Dec 2026",
   "summary": "Pavilion Kuala Lumpur is hosting a free Harry Potter-themed Christmas display at its Level 2 Centre Court in Bukit Bintang, where visitors can collect stamps at four stops.",
   "subtitle": "KUALA LUMPUR — Pavilion Kuala Lumpur is hosting a free Harry Potter-themed Christmas display at its Level 2 Centre Court in Bukit Bintang, where visitors can collect stamps at four stops. The display, called Journey of Wonders, runs from 10 a.m. to 10 p.m. daily until 3 January 2027.",
