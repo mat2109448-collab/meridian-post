@@ -19,10 +19,9 @@ window.post = {
     question: 'How do you prefer to follow a news story?',
     choices: ['Read the article', 'Watch a video', 'Explore photos']
   },
-  quiz: [
-    {q:'Where can visitors collect all four stamps?',choices:['New Precinct','Level 2 Centre Court','Parkson'],correct:1,why:'All four stops are in Centre Court at Pavilion Kuala Lumpur.'},
-    {q:'Which space in the passport has the envelope stamp in the field report?',choices:['Hogwarts Letters','Hogwarts Express','Sorting Hat'],correct:0,why:'The close-up shows the envelope stamp in the Hogwarts Letters space.'},
-    {q:'When is the last day of Journey of Wonders?',choices:['24 December 2026','25 December 2026','3 January 2027'],correct:2,why:'The display runs daily from 10 a.m. to 10 p.m. until 3 January 2027.'}
-  ],
+  storyPoll: {
+    question: 'Which stop on the stamp trail would you visit first?',
+    choices: ['Hogwarts Letters', 'Hogwarts Express', 'Sorting Hat', 'Advent Calendar']
+  },
   stories: {}
 };

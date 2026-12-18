@@ -21,7 +21,7 @@ jobs:
       - uses: actions/setup-node@v6
         with:
           node-version: 24
-      - name: Check articles, sections, media, poll and quiz
+      - name: Check articles, sections, media and reader polls
         run: node check.cjs
       - name: Package the static site
         if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'

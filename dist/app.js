@@ -1,5 +1,5 @@
 'use strict';
-const {name: siteName, stories, sections, poll, quiz, placeholder} = window.post;
+const {name: siteName, stories, sections, poll, storyPoll, placeholder} = window.post;
 const ids = Object.keys(stories).sort();
 const params = new URLSearchParams(location.search);
 const articlePage = document.body.dataset.page === 'article';
@@ -90,10 +90,10 @@ function lead() {
     </div></article>`;
 }
 
-function choices(title,options,group) {
-  return `<fieldset><legend>${esc(title)}</legend><div class="choices">${options.map((item,i)=>
-    `<label><input type="radio" name="${group}" value="${i}" required><span>${esc(item)}</span></label>`
-  ).join('')}</div><p class="validation" role="alert" hidden>Please select an answer.</p></fieldset>`;
+function choices({question,choices},selected) {
+  return `<fieldset><legend>${esc(question)}</legend><div class="choices">${choices.map((item,i)=>
+    `<label><input type="radio" name="vote" value="${i}"${String(i)===selected?' checked':''} required><span>${esc(item)}</span></label>`
+  ).join('')}</div><p class="validation" role="alert" hidden>Choose an option to vote.</p></fieldset>`;
 }
 // Use the native required check, with inline feedback in the site's language.
 main.addEventListener('invalid',event=>{
@@ -109,53 +109,30 @@ main.addEventListener('change',event=>{
 function validChoice(options,value) {
   return /^\d+$/.test(value) && Object.hasOwn(options,value);
 }
-function formBox(title,id) {
-  return `<section class="engage" id="${id}" aria-label="${esc(title)}" tabindex="-1"><h2>${esc(title)}</h2>
-    <div id="interaction" tabindex="-1"></div></section>`;
+function pollLink() {
+  return '<a class="read poll-link" href="#poll"><span aria-hidden="true"></span>Reader poll</a>';
 }
-function renderPoll() {
+function pollBox() {
+  return `<section class="engage" id="poll" aria-labelledby="poll-title" tabindex="-1">
+    <h2 id="poll-title">Reader poll</h2>
+    <div id="interaction" tabindex="-1"></div>
+    <p class="poll-note">Your vote stays on this page and resets when you refresh.</p></section>`;
+}
+function renderPoll(config,selected) {
   const box=document.getElementById('interaction');
-  box.innerHTML=`<form>${choices(poll.question,poll.choices,'vote')}
+  box.innerHTML=`<form>${choices(config,selected)}
     <button type="submit">Vote</button></form>`;
   box.querySelector('form').addEventListener('submit',e=>{
     e.preventDefault();
-    const index = new FormData(e.currentTarget).get('vote');
-    if(!validChoice(poll.choices,index))return;
+    const index=new FormData(e.currentTarget).get('vote');
+    if(!validChoice(config.choices,index))return;
     box.innerHTML=`<div role="status"><strong>Thank you for voting!</strong>
-      <p>Your choice: ${esc(poll.choices[index])}</p></div>
-      <button type="button">Change answer</button>`;
-    box.focus({preventScroll:true});
+      <p>${esc(config.question)}</p><b>${esc(config.choices[index])}</b></div>
+      <button type="button">Change vote</button>`;
+    box.focus();
     box.querySelector('button').addEventListener('click',()=>{
-      renderPoll();box.querySelector('input').focus();
-    });
-  });
-}
-function grade(answers) {
-  return quiz.map((q,i)=>String(q.correct)===answers[i]);
-}
-function renderQuiz() {
-  const box=document.getElementById('interaction');
-  box.innerHTML='<form>'+quiz.map((q,i)=> choices((i+1)+'. '+q.q,q.choices,'q'+i)).join('')+
-    '<button type="submit">Check answers</button></form>';
-  box.querySelector('form').addEventListener('submit',e=>{
-    e.preventDefault();
-    const data = new FormData(e.currentTarget);
-    const answers=quiz.map((_,i)=>data.get('q'+i));
-    if(!answers.every((value,i)=>validChoice(quiz[i].choices,value)))return;
-    const results=grade(answers);
-    box.innerHTML=`<div role="status"><strong>You scored ${results.filter(Boolean).length} out of ${quiz.length}</strong></div>`+
-      quiz.map((q,i)=>`<div class="result">
-        <b>${i+1}. ${esc(q.q)}</b>
-        <p class="${results[i]?'correct':'incorrect'}">${results[i]?'Correct':'Incorrect'} · ${esc(q.choices[answers[i]])}</p>
-        ${results[i]?'':'<p>Correct answer: <b>'+esc(q.choices[q.correct])+'</b></p>'}
-        <p>${esc(q.why)}</p></div>`).join('')+
-      '<button type="button">Try again</button>';
-    box.focus({preventScroll:true});
-    document.getElementById('quiz').scrollIntoView({block:'start'});
-    box.querySelector('button').addEventListener('click',()=>{
-      renderQuiz();
-      box.querySelector('input').focus({preventScroll:true});
-      document.getElementById('quiz').scrollIntoView({block:'start'});
+      renderPoll(config,index);
+      box.querySelector('input:checked').focus();
     });
   });
 }
@@ -167,10 +144,10 @@ function frontPage() {
   main.innerHTML=(section?'':lead())+
     `<section class="listing" aria-label="${esc(heading)}">
        <div class="bar"><${pageTitle}>${esc(heading)}</${pageTitle}>
-       ${section?'<a class="read" href="./index.html">All stories</a>':'<a class="read poll-link" href="#poll"><span aria-hidden="true"></span>Reader poll</a>'}</div>
+       ${section?'<a class="read" href="./index.html">All stories</a>':pollLink()}</div>
        <div class="grid">${list.map(card).join('')}</div></section>`+
-    (section?'':formBox('Reader poll','poll'));
-  if(!section)renderPoll();
+    (section?'':pollBox());
+  if(!section)renderPoll(poll);
 }
 function caption(item) {
   const rights=item.photoRights;
@@ -242,14 +219,14 @@ function detail() {
     ${deck?'<p class="deck">'+esc(deck)+'</p>':''}
     <div class="byline">${byline}
       ${st.license?'<span>'+esc(st.format||st.source)+'</span><a class="read" href="#sources">Source &amp; licence</a>':''}
-      ${top?'<a class="read" href="#quiz">Take the quiz</a>':''}</div>
+      ${top?pollLink():''}</div>
     <div class="prose">${firstImage}${body}</div>
     ${sourceLink?'<div class="source"><span id="sources">'+attribution+'</span></div>':''}
-    ${top?formBox('News quiz','quiz'):''}
+    ${top?pollBox():''}
     <div class="return"><a class="read" href="./index.html">Back to home</a>
       ${top?'':'<a class="read" href="'+home(st.section)+'">More in '+esc(label(st))+'</a>'}</div>
     </article>`;
-  if(top)renderQuiz();
+  if(top)renderPoll(storyPoll);
 }
 document.addEventListener('error',e=>{
   const target=e.target;

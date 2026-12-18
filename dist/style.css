@@ -96,20 +96,21 @@ a.read:hover,.breadcrumb a:hover,footer a:not(.logo):hover{color:var(--orange)}
 .draft :is(.deck,.prose p),.lead.draft p,.card.draft p{letter-spacing:.035em;word-spacing:.05em}
 .lead.draft p,.card.draft p,.draft .deck{text-wrap:balance}
 #poll{margin-top:2.75rem}
-#poll,#video,#quiz{scroll-margin-top:1.5rem}
-#video:focus-visible{outline:2px solid var(--green);outline-offset:5px}
+#poll,#video{scroll-margin-top:1.5rem}
+#poll:focus-visible,#video:focus-visible{outline:2px solid var(--green);outline-offset:5px}
 .engage{background:var(--mint);color:var(--green);padding:clamp(1.4rem,3.5vw,3rem);border-top:3px solid var(--rule)}
 .engage h2{margin-bottom:1.25rem}
 #interaction{outline:none;scroll-margin:1.5rem}
 #interaction strong,legend{font-size:1.15rem;font-weight:700;line-height:1.45;padding:0}
 #interaction p{margin:.6rem 0}
-.result{padding:1rem 0;border-bottom:1px solid var(--line);color:var(--ink)}
-.result .correct,.result .incorrect{font-weight:bold;color:var(--green)}
-.result .incorrect,.validation{color:#a03309}
-.validation{font-weight:700;font-size:.94rem}
+.poll-note{margin-top:1rem;color:var(--muted);font-size:.88rem}
+#interaction [role="status"] p{color:var(--ink)}
+.validation{color:#a03309;font-weight:700;font-size:.94rem}
 fieldset{border:0;padding:0;min-width:0;color:var(--ink)}
-fieldset+fieldset{margin-top:1.25rem}
 .choices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.75rem;margin:.8rem 0 0}
+@media(width > 43rem){
+  .story .choices{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
 .choices label{background:var(--paper);display:flex;gap:.55rem;align-items:center;padding:.7rem 1rem;min-height:3rem;border:1px solid #a8d4c9;cursor:pointer}
 .choices label:has(input:checked),.choices label:hover{border-color:var(--green);box-shadow:0 0 0 1px inset var(--green)}
 .choices label:has(input:checked){background:#d8f8eb}

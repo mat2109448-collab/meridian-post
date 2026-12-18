@@ -110,7 +110,7 @@ assert.equal(data.stories['00'].section, 'top');
 const report = data.stories['00'].blocks.find(item=>item.type==='video');
 if (report?.src==='videos/journey-of-wonders.mp4') prepareReport();
 assert.doesNotMatch(front.html, /Xxxxx|XX Xxx XXXX/);
-assert.doesNotMatch(JSON.stringify(data.quiz), /placeholder/i);
+assert.notEqual(data.poll.question, data.storyPoll.question);
 checkListing(front.html, allIds);
 checkLink(front.header.innerHTML, 'Home', 'index.html');
 checkLink(front.html, 'Reader poll', '#poll');
@@ -121,6 +121,7 @@ for (const [section, ids] of Object.entries(groups)) {
   checkLink(front.header.innerHTML, data.sections[section], 'index.html?section=' + section);
   const listing = page('index', '?section=' + section);
   checkListing(listing.html, ids);
+  assert(!listing.html.includes('id="poll"'));
   assert.equal((listing.html.match(/<h2\b/g) || []).length, ids.length);
   checkLink(listing.html, 'All stories', 'index.html');
 }
@@ -137,7 +138,7 @@ for (const [id, story] of Object.entries(data.stories)) {
     assert(html.includes('class="story-number">Story ' + id + '</span>'));
   }
   assert(html.match(/<h1\b[^>]*>([\s\S]*?)<\/h1>/)?.[1].includes(esc(story.title)), 'Title for ' + id);
-  assert.equal(html.includes('News quiz'), top);
+  assert.equal(html.includes('id="poll"'), top);
   assert.equal(/<video\b/.test(html), top);
   if (top) {
     assert.match(html, /<video\b[^>]*\bcontrols\b/);
@@ -147,8 +148,7 @@ for (const [id, story] of Object.entries(data.stories)) {
     assert(story.subtitle && html.includes(esc(story.subtitle)));
     for (const b of story.blocks.filter(item=>item.type==='p')) assert(html.includes(esc(b.text)));
     assert.match(html, /id="video"/);
-    assert.match(html, /id="quiz"/);
-    checkLink(html, 'Take the quiz', '#quiz');
+    checkLink(html, 'Reader poll', '#poll');
   }
   checkLink(html, 'Back to home', 'index.html');
   if (!top) checkLink(html, 'More in ' + data.sections[story.section], 'index.html?section=' + story.section);
@@ -230,44 +230,32 @@ assert.match(media({type:'embed', src:'https://www.youtube-nocookie.com/embed/ab
 assert.match(media({type:'embed', src:'https://player.vimeo.com/video/123'}), /<iframe\b/);
 assert.equal(media({type:'embed', src:'http://example.net'}), '');
 
-const pollForm = front.box.innerHTML;
-assert(data.poll.choices.length >= 2 && pollForm.includes(esc(data.poll.question)));
-for (const values of [{}, {vote: '99'}, {vote: 'constructor'}, {vote: 'length'}]) {
-  front.submit(values);
-  assert.equal(front.box.innerHTML, pollForm);
+function checkPoll(view, config) {
+  const {box, submit} = view;
+  const {question, choices} = config;
+  const form = box.innerHTML;
+  assert.match(form, /<legend>/);
+  assert(form.includes(esc(question)));
+  assert(choices.length >= 2 && new Set(choices).size === choices.length);
+  assert.equal((form.match(/type="radio" name="vote"/g) || []).length, choices.length);
+  assert.equal((form.match(/\brequired\b/g) || []).length, choices.length);
+  assert.match(form, /<button type="submit">Vote<\/button>/);
+  assert(!form.includes(' checked'));
+  for (const value of [null, '99', '-1', '1.5', 'constructor', 'length']) {
+    submit({vote:value});
+    assert.equal(box.innerHTML, form);
+  }
+  for (const [i, choice] of choices.entries()) {
+    assert(form.includes(esc(choice)));
+    submit({vote:String(i)});
+    assert.match(box.innerHTML, /role="status"/);
+    assert(box.innerHTML.includes(esc(question)) && box.innerHTML.includes(esc(choice)));
+    assert.match(box.innerHTML, /Change vote/);
+    box.querySelector('button').click();
+    assert(box.innerHTML.includes('value="' + i + '" checked'));
+    assert.equal(box.innerHTML.replace(' checked', ''), form);
+  }
 }
-for (const [i, choice] of data.poll.choices.entries()) {
-  assert(pollForm.includes(esc(choice)));
-  front.submit({vote: String(i)});
-  assert.match(front.box.innerHTML, /Thank you for voting!/);
-  assert(front.box.innerHTML.includes(esc(choice)));
-  front.box.querySelector('button').click();
-  assert.equal(front.box.innerHTML, pollForm);
-}
-
-const quizPage = page('article', '?id=00');
-const quizForm = quizPage.box.innerHTML;
-assert.equal(data.quiz.length, 3);
-assert.match(quizForm, /Check answers/);
-let combinations = [{}];
-for (const [i, question] of data.quiz.entries()) {
-  assert(quizForm.includes(esc(question.q)) && question.choices.length >= 2);
-  assert(Number.isInteger(question.correct) && question.choices[question.correct], 'Correct answer for q' + i);
-  combinations = combinations.flatMap(previous =>
-    question.choices.map((_, option) => ({...previous, ['q' + i]: String(option)})));
-}
-for (const values of [{}, {q0: '0'}, {...combinations[0], q0: '99'}]) {
-  quizPage.submit(values);
-  assert.equal(quizPage.box.innerHTML, quizForm);
-}
-for (const answers of combinations) {
-  const score = data.quiz.filter((q, i) => answers['q' + i] === String(q.correct)).length;
-  quizPage.submit(answers);
-  const feedback = quizPage.box.innerHTML;
-  assert(feedback.includes('You scored ' + score + ' out of ' + data.quiz.length), JSON.stringify(answers));
-  for (const q of data.quiz) assert(feedback.includes(esc(q.choices[q.correct])) && feedback.includes(esc(q.why)));
-  quizPage.box.querySelector('button').click();
-  assert.equal(quizPage.box.innerHTML, quizForm);
-}
-console.log('PASS: 13 stories, four sections, links, sources, media, menu, invalid routes, poll and all ' +
-  combinations.length + ' quiz combinations with retries.');
+checkPoll(front, data.poll);
+checkPoll(page('article', '?id=00'), data.storyPoll);
+console.log('PASS: 13 stories, four sections, links, sources, media, menu, invalid routes and both reader polls with vote changes.');
