@@ -117,56 +117,77 @@ function checkAbout() {
   }
 }
 function checkListing(html, ids) {
-  const stories = links(html).filter(a => a.href.startsWith('article.html?'));
+  const anchors = links(html);
+  assert(!anchors.some(a => /^https?:\/\//i.test(a.href)), 'Open stories on the site first');
+  const stories = anchors.filter(a => a.href.startsWith('article.html?'));
   assert.deepEqual([...new Set(stories.map(a => a.href.split('#')[0]))].sort(), ids.map(id => 'article.html?id=' + id).sort());
   const cards = html.match(/<article\b[\s\S]*?<\/article>/g) || [];
   assert.equal(cards.length, ids.length);
-  for (const [index,id] of ids.entries()) {
+  const ordered = ids.filter(id => id !== '00').sort((a, b) =>
+    Date.parse(data.stories[b].date) - Date.parse(data.stories[a].date) || Number(a) - Number(b));
+  const home = ids.includes('00');
+  if (home) ordered.unshift('00');
+  for (const [index,id] of ordered.entries()) {
     const story = data.stories[id];
     const card = cards[index];
-    if (!ids.includes('00')) assert.match(card, /<h2\b/);
     checkLink(card, esc(story.title), 'article.html?id=' + id);
     assert(card.includes('src="' + esc(story.cover) + '"'), 'Cover for ' + id);
-    assert(card.includes(esc(story.license ? story.source : story.summary)), 'Story information for ' + id);
-    if (id !== '00' && story.title === data.placeholder.title) {
-      checkLink(card, 'Story ' + id, 'article.html?id=' + id);
-      assert(card.includes(esc(data.sections[story.section])), 'Section for ' + id);
+    if (id === '00') {
+      assert(card.includes(esc(story.summary)), 'Top story summary');
+      continue;
+    }
+    assert.match(card, /<article class="card\b/);
+    assert.match(card, /class="picture\b/);
+    assert.match(card, home ? /<h3\b/ : /<h2\b/);
+    assert(card.includes(esc(data.sections[story.section])), 'Section for ' + id);
+    if (story.title === data.placeholder.title) checkLink(card, 'Story ' + id, 'article.html?id=' + id);
+    else assert(card.includes(esc(story.date)), 'Date for ' + id);
+    if (story.license || story.originalOnly) {
+      assert.match(card, /class="publisher\b/);
+      assert(card.includes(esc(story.source)), 'Publisher for ' + id);
+    } else assert(card.includes(esc(story.summary)), 'Story information for ' + id);
+    if (story.originalOnly) {
+      assert.match(card, /File photo/);
+      if (story.format) assert(card.includes(esc(story.format)), 'Card format for ' + id);
     }
   }
 }
-function checkHeadlines(html, expected) {
-  const external = links(html).filter(a => /^https?:\/\//i.test(a.href));
-  assert.equal(external.length, expected.length, 'External headline count');
-  for (const {title, source, date, url} of expected) {
-    assert.match(url, /^https:\/\//);
-    const link = external.find(a => a.href === esc(url));
-    assert(link, 'Missing headline: ' + url);
-    assert.match(link.tag, /\btarget="_blank"/);
-    assert.match(link.tag, /\brel="noopener noreferrer"/);
-    for (const field of [title, source, date]) {
-      assert(field.trim() && link.text.includes(esc(field)), 'Headline details for ' + url);
-    }
-  }
+function checkOriginal(html, story) {
+  assert.equal(story.blocks.length, 0, 'Full text stays at the publisher');
+  assert.doesNotMatch(html, /<div class="source">/);
+  const byline = html.match(/<div class="byline\b[^"]*">([\s\S]*?)<\/div>/)?.[1] || '';
+  if (story.format) assert(byline.includes(esc(story.format)), 'Byline format for ' + story.title);
+  const link = links(byline).find(a => a.href === esc(story.url));
+  assert(link && link.text.includes('Read full article at ' + esc(story.source)), 'Original link for ' + story.title);
+  assert.match(link.tag, /\bid="sources"/);
+  assert.match(link.tag, /\btarget="_blank"/);
+  assert.match(link.tag, /\brel="noopener noreferrer"/);
 }
 const front = page('index');
 const {post: data, esc, media} = front.ctx;
 checkAbout();
-const groups = {my: ['01','05','09'], world: [], life: ['02','06','10'], borneo: [], biz: ['03','07','11'], arts: ['04','08','12']};
-const headlineCounts = {my: 4, world: 5, life: 5, borneo: 4};
-const headlines = Object.values(data.headlines).flat();
-assert.equal(new Set(headlines.map(item => item.url)).size, 18, 'Distinct news links');
+const groups = {
+  my: ['01','05','09','13','17','20','22'],
+  world: ['14','18','21','23','24'],
+  life: ['02','06','10','15','25','26','29','30'],
+  borneo: ['16','19','27','28'],
+  biz: ['03','07','11'],
+  arts: ['04','08','12']
+};
 assert.equal(data.sections.world, 'International');
 assert.equal(data.sections.borneo, 'Sabah & Sarawak News');
 const allIds = ['00', ...Object.values(groups).flat()].sort();
 assert.deepEqual(Object.keys(data.sections).sort(), Object.keys(groups).sort());
 assert.deepEqual(Object.keys(data.stories).sort(), allIds);
+const originals = allIds.filter(id => data.stories[id].originalOnly);
+assert.deepEqual(originals, allIds.filter(id => Number(id) >= 13));
+assert.equal(new Set(originals.map(id => data.stories[id].url)).size, 18, 'Distinct news links');
 assert.equal(data.stories['00'].section, 'top');
 const report = data.stories['00'].blocks.find(item=>item.type==='video');
 if (report?.src==='videos/journey-of-wonders.mp4') prepareReport();
 assert.doesNotMatch(front.html, /Xxxxx|XX Xxx XXXX/);
 assert.notEqual(data.poll.question, data.storyPoll.question);
 checkListing(front.html, allIds);
-checkHeadlines(front.html, headlines);
 checkLink(front.header.innerHTML, 'Home', 'index.html');
 checkLink(front.html, 'Reader poll', '#poll');
 checkLink(front.html, 'Watch video', 'article.html?id=00#video');
@@ -176,9 +197,6 @@ for (const [section, ids] of Object.entries(groups)) {
   checkLink(front.header.innerHTML, esc(data.sections[section]), 'index.html?section=' + section);
   const listing = page('index', '?section=' + section);
   checkListing(listing.html, ids);
-  const items = data.headlines[section] || [];
-  assert.equal(items.length, headlineCounts[section] || 0, 'Headlines in ' + section);
-  checkHeadlines(listing.html, items);
   assert(!listing.html.includes('id="poll"'));
   checkLink(listing.html, 'All stories', 'index.html');
 }
@@ -187,7 +205,7 @@ const pageTitles = new Set();
 for (const [id, story] of Object.entries(data.stories)) {
   const {html, doc} = page('article', '?id=' + id);
   const top = id === '00';
-  assert(doc.title.includes(story.title));
+  assert(doc.title.includes(story.title), 'Article page title for ' + id);
   assert(!pageTitles.has(doc.title), 'Indistinguishable tab title for ' + id);
   pageTitles.add(doc.title);
   if (!top && story.title === data.placeholder.title) {
@@ -208,9 +226,11 @@ for (const [id, story] of Object.entries(data.stories)) {
     checkLink(html, 'Reader poll', '#poll');
   }
   checkLink(html, 'Back to home', 'index.html');
-  if (!top) checkLink(html, 'More in ' + data.sections[story.section], 'index.html?section=' + story.section);
+  if (!top) checkLink(html, 'More in ' + esc(data.sections[story.section]), 'index.html?section=' + story.section);
   const sourceArea = html.match(/<div class="source">([\s\S]*?)<\/div>/)?.[1] || '';
-  assert(story.source.trim() && sourceArea.includes(esc(story.source)), 'Source for ' + id);
+  assert(story.source.trim(), 'Source for ' + id);
+  if (story.originalOnly) checkOriginal(html, story);
+  else assert(sourceArea.includes(esc(story.source)), 'Source attribution for ' + id);
   if (story.url) checkLink(html, esc(story.source), esc(story.url));
   else assert(!links(html).some(a => a.text === esc(story.source)), 'Unlinked placeholder source for ' + id);
   const images = story.blocks.filter(block => block.type === 'image');
@@ -246,10 +266,15 @@ for (const [id, story] of Object.entries(data.stories)) {
   for (const image of images) {
     assert(image.src && image.alt.trim() && image.credit.trim(), 'Image metadata for ' + id);
     assert(html.includes('src="' + esc(image.src) + '"') && html.includes('alt="' + esc(image.alt) + '"'), image.src);
-    if (story.license) {
+    if (story.license || story.originalOnly) {
       assert.match(image.src, /^images\/[\w-]+\.(?:jpg|png|webp)$/);
-      const figure=(html.match(/<figure>[\s\S]*?<\/figure>/g)||[]).find(f=>f.includes('src="'+esc(image.src)+'"'));
+      const figure=(html.match(/<figure\b[^>]*>[\s\S]*?<\/figure>/g)||[]).find(f=>f.includes('src="'+esc(image.src)+'"'));
       assert(figure && figure.replace(/<[^>]*>/g,'').includes(esc(image.credit)), 'Photo credit for '+id);
+      if (story.originalOnly) {
+        assert.match(figure, /File photo/);
+        assert.match(image.photoSource, /^https:\/\//);
+        assert.match(image.photoRights.url, /^https:\/\//);
+      }
       checkLink(figure,'Original photo',esc(image.photoSource));
       checkLink(figure,esc(image.photoRights.name),esc(image.photoRights.url));
     }
@@ -316,4 +341,4 @@ function checkPoll(view, config) {
 }
 checkPoll(front, data.poll);
 checkPoll(page('article', '?id=00'), data.storyPoll);
-console.log('PASS: 13 stories, 18 linked headlines, six sections, footer, six team members, links, sources, media, menu, invalid routes and both reader polls with vote changes.');
+console.log('PASS: 31 stories across six sections, 18 publisher links, photo credits, footer, six team members, media, menu, invalid routes and both reader polls with vote changes.');

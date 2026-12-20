@@ -1,5 +1,5 @@
 'use strict';
-const {name: siteName, stories, sections, headlines = {}, team, poll, storyPoll, placeholder} = window.post;
+const {name: siteName, stories, sections, team, poll, storyPoll, placeholder} = window.post;
 const ids = Object.keys(stories).sort();
 const params = new URLSearchParams(location.search);
 const articlePage = document.body.dataset.page === 'article';
@@ -27,7 +27,11 @@ function storyNumber(id) {
 }
 function home(sectionId) { return './index.html' + (sectionId ? '?section=' + encodeURIComponent(sectionId) : ''); }
 function urlFor(id) { return './article.html?id=' + encodeURIComponent(id); }
-function storyList(filter) { return ids.filter(id => id !== '00' && (!filter || stories[id].section === filter)); }
+function storyList(filter) {
+  const published=id=>Date.parse(stories[id].date) || 0;
+  return ids.filter(id => id !== '00' && (!filter || stories[id].section === filter))
+    .sort((a,b)=>published(b)-published(a));
+}
 
 function masthead() {
   const logo = '<a href="./index.html" class="logo"><img src="./images/mark.svg" width="56" height="56" alt="">' + esc(siteName) + '<span></span></a>';
@@ -103,11 +107,14 @@ function card(id,index) {
   const draft=draftLabel(id);
   const description=draft?' aria-label="'+esc(label(st)+' · '+draft)+'"':'';
   const date=draft ? storyNumber(id) : '<span class="story-number">'+esc(st.date)+'</span>';
+  const publisher=esc(st.source)+(st.format && st.originalOnly?' · '+esc(st.format):'');
   return `<article class="card${draft?' draft':''}"><a href="${urlFor(id)}"${description}>
-    <div class="picture" title="${esc(st.credit)}">${photo(st.cover,'',index>=4)}</div>
+    <div class="picture" title="${esc(st.credit)}">${photo(st.cover,'',index>=4)}
+      ${st.originalOnly?'<span class="file-label">File photo</span>':''}
+    </div>
     <div class="card-copy"><div class="card-meta"><span class="kicker">${esc(label(st))}</span>${date}</div>
       <${heading}>${esc(st.title)}</${heading}>
-      ${st.license?'<div class="publisher">'+esc(st.source)+'</div>':'<p>'+esc(st.summary)+'</p>'}
+      ${st.license||st.originalOnly?'<div class="publisher">'+publisher+'</div>':'<p>'+esc(st.summary)+'</p>'}
     </div></a></article>`;
 }
 const approvedEmbed = /^https:\/\/(www\.youtube-nocookie\.com\/embed\/[a-zA-Z0-9_-]+|player\.vimeo\.com\/video\/\d+)$/;
@@ -177,34 +184,6 @@ function renderPoll(config,selected) {
     });
   });
 }
-function headlineList(items) {
-  return `<ul class="headlines">${items.map(({title,source,date,url,tag})=>`
-    <li><a class="headline" href="${esc(url)}" target="_blank" rel="noopener noreferrer">
-      <span class="headline-meta">
-        <span>${esc(source)}</span> <span>${esc(date)}</span>
-        ${tag?'<b>'+esc(tag)+'</b>':''}
-      </span>
-      <strong>${esc(title)}</strong>
-      <span class="external" aria-hidden="true">↗</span>
-    </a></li>`).join('')}</ul>`;
-}
-function press(hasStories) {
-  const keys=Object.keys(headlines);
-  if(section ? !headlines[section]?.length : !keys.length)return '';
-  const content=section ? headlineList(headlines[section]) :
-    `<div class="press-groups">${keys.map(key=>`
-      <section>
-        <h3><a href="${home(key)}">${esc(sections[key])} <span aria-hidden="true">→</span></a></h3>
-        ${headlineList(headlines[key])}
-      </section>`).join('')}</div>`;
-  return `<section class="press" id="press" aria-label="From other publications">
-    <div class="bar">
-      ${hasStories?'<h2>From other publications</h2>':''}
-      <p>Links open the original articles in a new tab.</p>
-    </div>
-    ${content}
-  </section>`;
-}
 function frontPage() {
   const heading=section ? sections[section] : 'Latest stories';
   const pageTitle=section?'h1':'h2';
@@ -214,8 +193,7 @@ function frontPage() {
     `<section class="listing" aria-label="${esc(heading)}">
        <div class="bar"><${pageTitle}>${esc(heading)}</${pageTitle}>
        ${section?'<a class="read" href="./index.html">All stories</a>':pollLink()}</div>
-       ${list.length?'<div class="grid">'+list.map(card).join('')+'</div>':''}
-       ${press(list.length>0)}
+       <div class="grid" id="press">${list.map(card).join('')}</div>
      </section>`+
     (section?'':pollBox());
   if(!section)renderPoll(poll);
@@ -226,7 +204,7 @@ function caption(item) {
   const credit=esc(item.credit);
   const inCredit=rights && credit.includes(esc(rights.name));
   return [
-    esc(item.caption),
+    item.originalOnly?'File photo · '+esc(item.alt):esc(item.caption),
     inCredit ? credit.replace(esc(rights.name),()=>link) : credit,
     item.photoSource && citation('Original photo',item.photoSource),
     !inCredit && link
@@ -278,6 +256,9 @@ function detail() {
   const sourceLink=citation(st.source,st.url);
   const byline=(st.author?'<b>By '+esc(st.author)+'</b> ':'')+(st.date?'<span>'+esc(st.date)+'</span>':'');
   const deck=st.subtitle||st.summary;
+  const originalLink=st.originalOnly
+    ? `<a class="read original-link" id="sources" target="_blank" rel="noopener noreferrer" href="${esc(st.url)}">Read full article at ${esc(st.source)}</a>`
+    : '';
   const attribution=st.license
     ? 'Originally published by '+sourceLink+' · '+citation(st.license.name,st.license.url)
       +(st.credits?'<small>'+esc(st.credits)+'</small>':'')
@@ -290,9 +271,10 @@ function detail() {
     ${deck?'<p class="deck">'+esc(deck)+'</p>':''}
     <div class="byline">${byline}
       ${st.license?'<span>'+esc(st.format||st.source)+'</span><a class="read" href="#sources">Source &amp; licence</a>':''}
-      ${top?pollLink():''}</div>
+      ${st.originalOnly && st.format?'<span>'+esc(st.format)+'</span>':''}
+      ${top?pollLink():originalLink}</div>
     <div class="prose">${firstImage}${body}</div>
-    ${sourceLink?'<div class="source"><span id="sources">'+attribution+'</span></div>':''}
+    ${sourceLink&&!st.originalOnly?'<div class="source"><span id="sources">'+attribution+'</span></div>':''}
     ${top?pollBox():''}
     <div class="return"><a class="read" href="./index.html">Back to home</a>
       ${top?'':'<a class="read" href="'+home(st.section)+'">More in '+esc(label(st))+'</a>'}</div>
