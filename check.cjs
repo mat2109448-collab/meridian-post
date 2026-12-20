@@ -79,8 +79,8 @@ function page(name, query = '') {
 }
 
 function links(html) {
-  return Array.from(html.matchAll(/<a\b[^>]*\bhref="([^"]+)"[^>]*>([\s\S]*?)<\/a>/gi),
-    ([, href, content]) => ({href: href.replace(/^\.\//, ''), text: content.replace(/<[^>]+>/g, '').trim()}));
+  return Array.from(html.matchAll(/(<a\b[^>]*\bhref="([^"]+)"[^>]*>)([\s\S]*?)<\/a>/gi),
+    ([, tag, href, content]) => ({tag, href: href.replace(/^\.\//, ''), text: content.replace(/<[^>]+>/g, '').trim()}));
 }
 function checkLink(html, label, href) {
   assert(links(html).some(a => a.href === href && a.text.includes(label)), label + ' → ' + href);
@@ -88,6 +88,8 @@ function checkLink(html, label, href) {
 function checkFooter(footer) {
   assert.equal((footer.match(/<a\b/gi) || []).length, 1, 'Only About Us should be linked in the footer');
   checkLink(footer, 'About Us', 'about.html');
+  assert.match(footer, /<li>Classified<\/li>/);
+  assert.doesNotMatch(footer, /\bClassifieds\b/i);
   assert.doesNotMatch(footer, /<(?:button|form|input|select|textarea)\b|\bonclick\s*=|role="(?:button|link)"/i);
   for (const label of ['Subscriptions', 'Advertising', 'Company Info', 'Help', 'Policies', 'Subscribe', 'Meridian Post']) {
     assert(footer.includes(label), 'Missing footer text: ' + label);
@@ -122,6 +124,7 @@ function checkListing(html, ids) {
   for (const [index,id] of ids.entries()) {
     const story = data.stories[id];
     const card = cards[index];
+    if (!ids.includes('00')) assert.match(card, /<h2\b/);
     checkLink(card, esc(story.title), 'article.html?id=' + id);
     assert(card.includes('src="' + esc(story.cover) + '"'), 'Cover for ' + id);
     assert(card.includes(esc(story.license ? story.source : story.summary)), 'Story information for ' + id);
@@ -131,10 +134,29 @@ function checkListing(html, ids) {
     }
   }
 }
+function checkHeadlines(html, expected) {
+  const external = links(html).filter(a => /^https?:\/\//i.test(a.href));
+  assert.equal(external.length, expected.length, 'External headline count');
+  for (const {title, source, date, url} of expected) {
+    assert.match(url, /^https:\/\//);
+    const link = external.find(a => a.href === esc(url));
+    assert(link, 'Missing headline: ' + url);
+    assert.match(link.tag, /\btarget="_blank"/);
+    assert.match(link.tag, /\brel="noopener noreferrer"/);
+    for (const field of [title, source, date]) {
+      assert(field.trim() && link.text.includes(esc(field)), 'Headline details for ' + url);
+    }
+  }
+}
 const front = page('index');
 const {post: data, esc, media} = front.ctx;
 checkAbout();
-const groups = {my: ['01','05','09'], life: ['02','06','10'], biz: ['03','07','11'], arts: ['04','08','12']};
+const groups = {my: ['01','05','09'], world: [], life: ['02','06','10'], borneo: [], biz: ['03','07','11'], arts: ['04','08','12']};
+const headlineCounts = {my: 4, world: 5, life: 5, borneo: 4};
+const headlines = Object.values(data.headlines).flat();
+assert.equal(new Set(headlines.map(item => item.url)).size, 18, 'Distinct news links');
+assert.equal(data.sections.world, 'International');
+assert.equal(data.sections.borneo, 'Sabah & Sarawak News');
 const allIds = ['00', ...Object.values(groups).flat()].sort();
 assert.deepEqual(Object.keys(data.sections).sort(), Object.keys(groups).sort());
 assert.deepEqual(Object.keys(data.stories).sort(), allIds);
@@ -144,17 +166,20 @@ if (report?.src==='videos/journey-of-wonders.mp4') prepareReport();
 assert.doesNotMatch(front.html, /Xxxxx|XX Xxx XXXX/);
 assert.notEqual(data.poll.question, data.storyPoll.question);
 checkListing(front.html, allIds);
+checkHeadlines(front.html, headlines);
 checkLink(front.header.innerHTML, 'Home', 'index.html');
 checkLink(front.html, 'Reader poll', '#poll');
 checkLink(front.html, 'Watch video', 'article.html?id=00#video');
 assert.match(front.html, /id="poll"/);
 for (const [section, ids] of Object.entries(groups)) {
   for (const id of ids) assert.equal(data.stories[id].section, section, id);
-  checkLink(front.header.innerHTML, data.sections[section], 'index.html?section=' + section);
+  checkLink(front.header.innerHTML, esc(data.sections[section]), 'index.html?section=' + section);
   const listing = page('index', '?section=' + section);
   checkListing(listing.html, ids);
+  const items = data.headlines[section] || [];
+  assert.equal(items.length, headlineCounts[section] || 0, 'Headlines in ' + section);
+  checkHeadlines(listing.html, items);
   assert(!listing.html.includes('id="poll"'));
-  assert.equal((listing.html.match(/<h2\b/g) || []).length, ids.length);
   checkLink(listing.html, 'All stories', 'index.html');
 }
 
@@ -189,6 +214,7 @@ for (const [id, story] of Object.entries(data.stories)) {
   if (story.url) checkLink(html, esc(story.source), esc(story.url));
   else assert(!links(html).some(a => a.text === esc(story.source)), 'Unlinked placeholder source for ' + id);
   const images = story.blocks.filter(block => block.type === 'image');
+  if (top) assert.equal(images.at(-1)?.src, 'images/journey-centre-court-lights.jpg');
   assert(story.cover && story.alt.trim(), 'Cover configuration for ' + id);
   if (!top && story.title!==data.placeholder.title) {
     assert.match(story.url, /^https:\/\//);
@@ -290,4 +316,4 @@ function checkPoll(view, config) {
 }
 checkPoll(front, data.poll);
 checkPoll(page('article', '?id=00'), data.storyPoll);
-console.log('PASS: 13 stories, four sections, footer, six team members, links, sources, media, menu, invalid routes and both reader polls with vote changes.');
+console.log('PASS: 13 stories, 18 linked headlines, six sections, footer, six team members, links, sources, media, menu, invalid routes and both reader polls with vote changes.');

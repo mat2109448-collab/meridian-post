@@ -1,5 +1,5 @@
 'use strict';
-const {name: siteName, stories, sections, team, poll, storyPoll, placeholder} = window.post;
+const {name: siteName, stories, sections, headlines = {}, team, poll, storyPoll, placeholder} = window.post;
 const ids = Object.keys(stories).sort();
 const params = new URLSearchParams(location.search);
 const articlePage = document.body.dataset.page === 'article';
@@ -55,7 +55,7 @@ function siteFooter() {
   // The directory is a preview. Only About Us has a destination.
   const groups=[
     ['Subscriptions','Digital Access','Newsstand'],
-    ['Advertising','Our Rate Card','Classifieds'],
+    ['Advertising','Our Rate Card','Classified'],
     ['Company Info','About Us','Job Opportunities','Investor Relations'],
     ['Help','Contact Us','FAQs'],
     ['Policies','Privacy Statement','Terms & Conditions']
@@ -177,6 +177,34 @@ function renderPoll(config,selected) {
     });
   });
 }
+function headlineList(items) {
+  return `<ul class="headlines">${items.map(({title,source,date,url,tag})=>`
+    <li><a class="headline" href="${esc(url)}" target="_blank" rel="noopener noreferrer">
+      <span class="headline-meta">
+        <span>${esc(source)}</span> <span>${esc(date)}</span>
+        ${tag?'<b>'+esc(tag)+'</b>':''}
+      </span>
+      <strong>${esc(title)}</strong>
+      <span class="external" aria-hidden="true">↗</span>
+    </a></li>`).join('')}</ul>`;
+}
+function press(hasStories) {
+  const keys=Object.keys(headlines);
+  if(section ? !headlines[section]?.length : !keys.length)return '';
+  const content=section ? headlineList(headlines[section]) :
+    `<div class="press-groups">${keys.map(key=>`
+      <section>
+        <h3><a href="${home(key)}">${esc(sections[key])} <span aria-hidden="true">→</span></a></h3>
+        ${headlineList(headlines[key])}
+      </section>`).join('')}</div>`;
+  return `<section class="press" id="press" aria-label="From other publications">
+    <div class="bar">
+      ${hasStories?'<h2>From other publications</h2>':''}
+      <p>Links open the original articles in a new tab.</p>
+    </div>
+    ${content}
+  </section>`;
+}
 function frontPage() {
   const heading=section ? sections[section] : 'Latest stories';
   const pageTitle=section?'h1':'h2';
@@ -186,7 +214,9 @@ function frontPage() {
     `<section class="listing" aria-label="${esc(heading)}">
        <div class="bar"><${pageTitle}>${esc(heading)}</${pageTitle}>
        ${section?'<a class="read" href="./index.html">All stories</a>':pollLink()}</div>
-       <div class="grid">${list.map(card).join('')}</div></section>`+
+       ${list.length?'<div class="grid">'+list.map(card).join('')+'</div>':''}
+       ${press(list.length>0)}
+     </section>`+
     (section?'':pollBox());
   if(!section)renderPoll(poll);
 }

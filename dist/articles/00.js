@@ -57,10 +57,10 @@ post.stories['00'] = {
     },
     {
       "type": "image",
-      "src": "images/journey-calendar.jpg",
-      "alt": "Numbered doors under a Harry Potter sign beside a decorated Christmas tree",
-      "caption": "The Advent Calendar stop in Centre Court",
-      "credit": "Video still, Meridian Post"
+      "src": "images/journey-centre-court-lights.jpg",
+      "alt": "A Christmas tree and hanging lights seen from above at Pavilion Kuala Lumpur’s Centre Court",
+      "caption": "Christmas lights over Centre Court at Pavilion Kuala Lumpur",
+      "credit": "Photo supplied to Meridian Post"
     },
     {
       "type": "p",

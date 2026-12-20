@@ -1,6 +1,9 @@
 window.post = {
   name: 'Meridian Post',
-  sections: {my:'Malaysia',life:'Lifestyle',biz:'Business',arts:'Entertainment'},
+  sections: {
+    my:'Malaysia', world:'International', life:'Lifestyle', borneo:'Sabah & Sarawak News',
+    biz:'Business', arts:'Entertainment'
+  },
   // About Us, in reading order. Photo paths are relative to about.html.
   team: [
     {photo:'', name:'', work:''},
