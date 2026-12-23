@@ -6,12 +6,12 @@ window.post = {
   },
   // About Us, in reading order. Photo paths are relative to about.html.
   team: [
-    {photo:'', name:'', work:''},
-    {photo:'', name:'', work:''},
-    {photo:'', name:'', work:''},
-    {photo:'', name:'', work:''},
-    {photo:'', name:'', work:''},
-    {photo:'', name:'', work:''}
+    {photo:'images/team/jevin-goh.webp', name:'Jevin Goh Jia Yih', work:'Assistant News Editor'},
+    {photo:'images/team/heng-zhi-yung.webp', name:'Heng Zhi Yung', work:'Head Editor'},
+    {photo:'images/team/sew-yong-xuan.webp', name:'Sew Yong Xuan', work:'Assistant News Editor'},
+    {photo:'images/team/hadyanto-charlene.webp', name:'Hadyanto Charlene Angelique', work:'Field Reporter & Videographer'},
+    {photo:'images/team/chan-tong-sien.webp', name:'Chan Tong Sien', work:'Assistant Field Reporter'},
+    {photo:'images/team/chen-si-yuan.webp', name:'Chen Si Yuan', work:'Head of Multimedia & Web Designer'}
   ],
   // Shared preview copy. Replace a reference in an individual article to fill that field.
   placeholder: {
